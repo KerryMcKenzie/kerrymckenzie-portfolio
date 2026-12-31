@@ -2759,7 +2759,7 @@ body {
     display: inline-flex;
     align-items: center;
     padding: 8px 16px 8px 12px;
-    font-size: 1.1rem;
+    font-size: 0.95rem;
     font-weight: 600;
     color: #adc7e9;
     background: rgba(0, 31, 82, 0.6);
@@ -2836,6 +2836,17 @@ body {
 .rail-link.is-active .rail-box {
     border-color: #adc7e9;
     color: aliceblue;
+}
+
+/* Wide screens (full labels): every box is the same width — as wide as the longest label */
+@media (min-width: 1600px) {
+    .section-rail {
+        align-items: stretch;
+    }
+
+    .rail-box {
+        flex: 1;
+    }
 }
 
 /* Laptops (below 1600px): full labels would cover the page content,
@@ -2996,4 +3007,4 @@ body {
     }
 }
 
-/* ===== END Scroll-up widget ===== */
+/* ===== END Scroll-up widget ===== */
