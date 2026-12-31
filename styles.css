@@ -108,16 +108,13 @@ body {
     isolation: isolate;
 }
 
-/* Background layer: faint grid that fades out toward the edges */
+/* Background layer: holds the glow orbs, fading out toward the edges.
+   (The grid itself now lives in .blueprint-bg, behind the hero + About.) */
 .hero-bg {
     position: absolute;
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background-image:
-        linear-gradient(rgba(173, 199, 233, 0.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(173, 199, 233, 0.07) 1px, transparent 1px);
-    background-size: 48px 48px;
     -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
     mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
 }
@@ -798,13 +795,141 @@ section h2 {
     background-clip: text;
 }
 
-/* About Section */
+/* ===== Blueprint zone: one drafting-sheet grid behind the hero + About =====
+   Previous version is saved in ../backups/2026-12-30-before-blueprint/ */
+.blueprint-zone {
+    position: relative;
+    isolation: isolate;
+}
+
+.blueprint-bg {
+    position: fixed;
+    /* whole page: the sheet stays put and every section scrolls over it */
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    /* major lines every 120px, minor lines every 24px, all lined up */
+    background-image:
+        linear-gradient(rgba(173, 199, 233, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(173, 199, 233, 0.14) 1px, transparent 1px),
+        linear-gradient(rgba(173, 199, 233, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(173, 199, 233, 0.05) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    background-position: center top;
+    /* soft vignette so the screen edges stay calm (matches projects.html) */
+    -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 45%, #000 50%, rgba(0, 0, 0, 0.35) 100%);
+    mask-image: radial-gradient(ellipse 90% 85% at 50% 45%, #000 50%, rgba(0, 0, 0, 0.35) 100%);
+}
+
+/* slow "scan" band drifting down the sheet */
+.blueprint-scan {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -160px;
+    height: 160px;
+    background: linear-gradient(transparent, rgba(173, 199, 233, 0.06), transparent);
+    animation: blueprint-scan 14s linear infinite;
+}
+
+@keyframes blueprint-scan {
+    to {
+        transform: translateY(calc(100vh + 160px));
+    }
+}
+
+/* faint architectural linework */
+.blueprint-mark {
+    position: absolute;
+    fill: none;
+    stroke: rgba(173, 199, 233, 0.22);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+}
+
+.blueprint-mark * {
+    vector-effect: non-scaling-stroke;
+}
+
+.blueprint-mark--compass {
+    width: 260px;
+    height: 260px;
+    top: 10%;
+    right: 6%;
+}
+
+.blueprint-ring {
+    transform-origin: 100px 100px;
+    animation: blueprint-turn 60s linear infinite;
+}
+
+@keyframes blueprint-turn {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.blueprint-mark--arc {
+    width: 200px;
+    height: 200px;
+    bottom: 6%;
+    left: 3%;
+}
+
+@media (max-width: 760px) {
+    .blueprint-mark {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .blueprint-scan {
+        display: none;
+    }
+
+    .blueprint-ring {
+        animation: none;
+    }
+}
+
+/* About Section: text floats directly on the blueprint (no glass box) */
 #about {
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 5px;
+    position: relative;
     padding: 85px 20px;
-    backdrop-filter: blur(10px);
     margin: 10px auto;
+}
+
+/* crop marks: four corner L-brackets framing the section like a drawing sheet */
+#about::before {
+    content: "";
+    position: absolute;
+    inset: 40px 0;
+    pointer-events: none;
+    --mark: rgba(173, 199, 233, 0.35);
+    background:
+        linear-gradient(var(--mark), var(--mark)) top left / 24px 1px,
+        linear-gradient(var(--mark), var(--mark)) top left / 1px 24px,
+        linear-gradient(var(--mark), var(--mark)) top right / 24px 1px,
+        linear-gradient(var(--mark), var(--mark)) top right / 1px 24px,
+        linear-gradient(var(--mark), var(--mark)) bottom left / 24px 1px,
+        linear-gradient(var(--mark), var(--mark)) bottom left / 1px 24px,
+        linear-gradient(var(--mark), var(--mark)) bottom right / 24px 1px,
+        linear-gradient(var(--mark), var(--mark)) bottom right / 1px 24px;
+    background-repeat: no-repeat;
+}
+
+/* sheet label beside the top-left crop mark */
+#about::after {
+    content: "// A-01";
+    position: absolute;
+    top: 48px;
+    left: 34px;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: #4387ce;
+    pointer-events: none;
 }
 
 #about p {
@@ -813,7 +938,41 @@ section h2 {
     text-align: left;
     max-width: 900px;
     margin: 0 auto;
+    text-shadow: 0 1px 8px rgba(0, 30, 80, 0.6);
+    /* keeps the text crisp over the grid lines */
 }
+
+/* dimension line under the About text: |—— // 900 ——| */
+.blueprint-dim {
+    max-width: 900px;
+    margin: 3rem auto 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: #4387ce;
+}
+
+.blueprint-dim::before,
+.blueprint-dim::after {
+    content: "";
+    flex: 1;
+    height: 9px;
+    --mark: rgba(173, 199, 233, 0.35);
+    background:
+        linear-gradient(var(--mark), var(--mark)) center / 100% 1px no-repeat,
+        linear-gradient(var(--mark), var(--mark)) left center / 1px 9px no-repeat;
+}
+
+.blueprint-dim::after {
+    background:
+        linear-gradient(var(--mark), var(--mark)) center / 100% 1px no-repeat,
+        linear-gradient(var(--mark), var(--mark)) right center / 1px 9px no-repeat;
+}
+
+/* ===== END Blueprint zone ===== */
 
 /* ===== About: icon rows with staggered reveal ===== */
 .about-list {
@@ -954,28 +1113,135 @@ section h2 {
     margin-top: 60px;
 }
 
-/* 2 across on desktop/tablet, 1 on phone */
-.value-cases-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 28px;
-    margin-top: 40px;
-    align-items: start;
-    /* opening one card doesn't stretch its row-mates */
+/* ===== Scrolling "growing card" gallery =====
+   One horizontal row that scroll-snaps; the open card (hover or Read More) widens.
+   Previous 2-column grid is saved in ../backups/2026-12-30-before-value-gallery/ */
+.value-cases-gallery {
+    position: relative;
     max-width: 1130px;
-    /* NEW: caps the total width of both cards */
-    margin-inline: auto;
-    /* NEW: keeps the grid centered */
+    margin: 40px auto 0;
 }
 
-@media (max-width: 760px) {
-    .value-cases-grid {
-        grid-template-columns: 1fr;
-    }
+.value-cases-track {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    /* no snapping with a mouse: when a hovered card widens, the browser would re-snap
+       the row to the next card's edge (see the touch rule below) */
+    scroll-snap-type: none;
+    scroll-padding-inline: 18px;
+    scroll-behavior: smooth;
+    align-items: flex-start;
+    /* closed cards stay short while one card is open (the row grows downward) */
+    padding: 30px 18px 28px;
+    /* room for the pop-out (lift + scale + glow) so it is not clipped by the scroll area */
+    scrollbar-width: thin;
+    scrollbar-color: #4387ce transparent;
+    outline: none;
+}
+
+.value-cases-track:focus-visible {
+    box-shadow: 0 0 0 2px rgba(67, 135, 206, 0.6);
+    border-radius: 5px;
+}
+
+.value-cases-track::-webkit-scrollbar {
+    height: 6px;
+}
+
+.value-cases-track::-webkit-scrollbar-thumb {
+    background: #4387ce;
+    border-radius: 3px;
+}
+
+/* Prev / next — same console-chip look as the Read More button */
+.gallery-nav {
+    position: absolute;
+    top: 150px;
+    /* middle of a closed card (30px track padding + 240px / 2), so the arrows don't move when a card opens */
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    color: #adc7e9;
+    background: linear-gradient(135deg, #00296b, #003f88);
+    border: 1px solid #4387ce;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0, 41, 107, 0.35);
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-nav--prev {
+    left: -20px;
+}
+
+.gallery-nav--next {
+    right: -20px;
+}
+
+.gallery-nav svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.gallery-nav:hover,
+.gallery-nav:focus-visible {
+    color: aliceblue;
+    border-color: aliceblue;
+    box-shadow: 0 0 0 3px rgba(67, 135, 206, 0.25), 0 6px 16px rgba(0, 41, 107, 0.35);
+    outline: none;
+}
+
+.gallery-nav:disabled {
+    opacity: 0.3;
+    cursor: default;
+    pointer-events: none;
+}
+
+/* "// 01 / 08" counter + progress line */
+.gallery-status {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 6px;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: #adc7e9;
+}
+
+.gallery-progress {
+    flex: 1;
+    height: 2px;
+    background: rgba(173, 199, 233, 0.2);
+    border-radius: 1px;
+    overflow: hidden;
+}
+
+.gallery-progress-bar {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: #4387ce;
+    transition: width 0.15s linear;
 }
 
 /* Every card shares the exact same color / hover / shadow */
 .value-cases-card {
+    flex: 0 0 400px;
+    height: 240px;
+    /* closed: just title, tags and logo bar */
+    scroll-snap-align: start;
     display: flex;
     flex-direction: column;
     background: rgba(255, 255, 255, 0.1);
@@ -983,7 +1249,20 @@ section h2 {
     border-radius: 5px;
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.2);
-    transition: all 0.3s ease;
+    transition: flex-basis 0.45s ease, height 0.45s ease, transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+    /* the transform curve overshoots slightly, so the open card "pops" */
+}
+
+/* Open = the card grows wide and tall enough to read the story */
+.value-cases-card.is-open {
+    flex-basis: 860px;
+    height: auto;
+    /* grows to fit the full story */
+}
+
+/* lets the height animate from 240px to "auto" (Chrome / Edge); other browsers simply snap */
+.value-cases-card {
+    interpolate-size: allow-keywords;
 }
 
 .value-cases-card:hover,
@@ -993,13 +1272,37 @@ section h2 {
     background: rgba(255, 255, 255, 0.15);
 }
 
+/* Pop-out: the open card scales up, lifts, and glows above its neighbors */
+.value-cases-card.is-open {
+    position: relative;
+    z-index: 3;
+    transform: translateY(-12px) scale(1.04);
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(173, 199, 233, 0.6);
+    box-shadow:
+        0 18px 40px rgba(0, 20, 60, 0.55),
+        0 0 28px rgba(67, 135, 206, 0.45);
+}
+
+@media (max-width: 760px) {
+    .value-cases-card.is-open {
+        transform: translateY(-6px) scale(1.02);
+        /* less room on phones */
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .value-cases-card.is-open {
+        transform: none;
+        /* keeps the glow, drops the movement */
+    }
+}
+
 .value-cases-card h3 {
     font-size: 1.3rem;
     line-height: 1.35;
     margin-bottom: 10px;
     color: aliceblue;
-    min-height: 3.5em;
-    /* keeps logos lined up across a row */
 }
 
 .value-cases-card p {
@@ -1013,9 +1316,46 @@ section h2 {
     flex-wrap: wrap;
     align-content: flex-start;
     gap: 8px;
-    margin-bottom: 4px;
-    min-height: 66px;
-    /* room for two rows of chips, keeps the logo panels lined up across a row */
+    margin-bottom: 0;
+}
+
+/* Solutions row is hidden on closed cards; it fades in on hover / Read More */
+.value-cases-card:not(.is-open) .value-case-solutions {
+    display: none;
+}
+
+.value-cases-card.is-open .value-case-solutions {
+    animation: solutions-in 0.35s ease 0.15s both;
+}
+
+@keyframes solutions-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .value-cases-card.is-open .value-case-solutions {
+        animation: none;
+    }
+}
+
+/* "Solutions:" label in front of the chips — plain text, same mono style as the gallery counter */
+.solutions-label {
+    align-self: center;
+    margin-right: 2px;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #adc7e9;
 }
 
 .value-case-solutions .tag {
@@ -1028,16 +1368,24 @@ section h2 {
     color: aliceblue;
 }
 
-/* Light panel holding the logo + "Read more" link (matches mock-up) */
+/* Slim light bar: logo on the left, "Read More" on the right.
+   Pinned to the bottom so the bars line up across the row. */
 .value-case-panel {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
     gap: 14px;
-    margin-top: 10px;
-    padding: 26px 32px 20px;
+    margin-top: auto;
+    padding: 10px 20px;
     background: aliceblue;
     border-radius: 4px;
+}
+
+/* Open: story sits between the tags and the logo bar */
+.value-cases-card.is-open .value-case-panel {
+    order: 2;
+    margin-top: 14px;
 }
 
 /* Same-size logo box on every card so logos read the same size */
@@ -1045,14 +1393,15 @@ section h2 {
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    width: 100%;
-    height: 64px;
+    flex: 1;
+    min-width: 0;
+    height: 44px;
     overflow: hidden;
 }
 
 .value-case-logo img {
     max-width: 85%;
-    max-height: 40px;
+    max-height: 30px;
     object-fit: contain;
     mix-blend-mode: multiply;
     /* blends the PNGs' white/grey backgrounds into aliceblue */
@@ -1060,18 +1409,18 @@ section h2 {
 
 /* Elavon is taller (arc above the wordmark), so give it a bit more height */
 .value-case-logo--elavon img {
-    max-height: 60px;
+    max-height: 42px;
 }
 
 /* Coupa's PNG has a lot of built-in padding: zoom in and crop it */
 .value-case-logo--coupa img {
     max-width: none;
     max-height: none;
-    width: 220px;
-    height: 64px;
+    width: 160px;
+    height: 44px;
     object-fit: cover;
-    margin-left: -36px;
-    /* trims the PNG's left padding so it lines up with the link */
+    margin-left: -26px;
+    /* trims the PNG's left padding so it lines up with the bar's edge */
 }
 
 /* ===== Read More — terminal-style command button =====
@@ -1219,18 +1568,22 @@ section h2 {
 
 /* ===== END Read More ===== */
 
-/* Expanding details panel (smooth height animation) */
+/* Expanding details panel (smooth height reveal + text fade once the card has widened) */
 .value-case-details {
+    order: 1;
     display: grid;
     grid-template-rows: 0fr;
+    min-height: 0;
     transition: grid-template-rows 0.4s ease;
 }
 
 .value-case-details-inner {
+    min-height: 0;
     overflow: hidden;
     visibility: hidden;
     /* hides collapsed text from screen readers / tab focus */
-    transition: visibility 0.4s;
+    opacity: 0;
+    transition: visibility 0.4s, opacity 0.2s ease;
 }
 
 .value-cases-card.is-open .value-case-details {
@@ -1239,17 +1592,123 @@ section h2 {
 
 .value-cases-card.is-open .value-case-details-inner {
     visibility: visible;
-    padding-top: 18px;
+    opacity: 1;
+    overflow: visible;
+    /* the whole story shows: the card grows to fit it (no inner scrolling) */
+    padding-top: 14px;
+    transition: visibility 0s, opacity 0.35s ease 0.2s;
 }
 
+.value-cases-card.is-open .value-case-details-inner p {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.value-case-details-inner::-webkit-scrollbar {
+    width: 5px;
+}
+
+.value-case-details-inner::-webkit-scrollbar-thumb {
+    background: #4387ce;
+    border-radius: 3px;
+}
+
+/* Touch screens (no hover): snapping helps swipes land on a card */
+@media (hover: none) {
+    .value-cases-track {
+        scroll-snap-type: x proximity;
+    }
+}
+
+/* Phone: cards are nearly full width, so an open card grows taller instead of wider */
+@media (max-width: 760px) {
+    .value-cases-track {
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .value-cases-card,
+    .value-cases-card.is-open {
+        flex-basis: 85vw;
+        height: auto;
+        padding: 22px;
+    }
+
+    .value-cases-card .value-case-panel {
+        margin-top: 10px;
+    }
+
+    .value-cases-card.is-open .value-case-details-inner {
+        overflow-y: visible;
+    }
+
+    .gallery-nav {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .value-cases-track {
+        scroll-behavior: auto;
+    }
+
+    .value-cases-card,
+    .value-case-panel,
+    .value-case-details,
+    .value-case-details-inner,
+    .value-cases-card.is-open .value-case-details-inner,
+    .gallery-progress-bar {
+        transition: none;
+    }
+}
+
+/* ===== END Scrolling gallery ===== */
+
 /* Contact Section */
+/* Contact: no glass box — a blueprint-style drawing frame instead
+   (solid outer line, faint inner line, corner registration crosses, sheet label) */
 #contact {
+    position: relative;
     text-align: center;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 5px;
-    padding: 20px 40px;
-    backdrop-filter: blur(10px);
-    margin: 40px auto;
+    padding: 28px 40px;
+    margin: 64px auto 40px;
+    border: 1px solid rgba(173, 199, 233, 0.4);
+    outline: 1px solid rgba(173, 199, 233, 0.14);
+    outline-offset: -8px;
+    /* inner line = classic double-line drawing border */
+}
+
+/* corner crosses: the lines run past each corner, like a drafting sheet */
+#contact::before {
+    content: "";
+    position: absolute;
+    inset: -11px;
+    pointer-events: none;
+    --mark: rgba(173, 199, 233, 0.6);
+    background:
+        linear-gradient(var(--mark), var(--mark)) left 0 top 10px / 22px 1px,
+        linear-gradient(var(--mark), var(--mark)) left 10px top 0 / 1px 22px,
+        linear-gradient(var(--mark), var(--mark)) right 0 top 10px / 22px 1px,
+        linear-gradient(var(--mark), var(--mark)) right 10px top 0 / 1px 22px,
+        linear-gradient(var(--mark), var(--mark)) left 0 bottom 10px / 22px 1px,
+        linear-gradient(var(--mark), var(--mark)) left 10px bottom 0 / 1px 22px,
+        linear-gradient(var(--mark), var(--mark)) right 0 bottom 10px / 22px 1px,
+        linear-gradient(var(--mark), var(--mark)) right 10px bottom 0 / 1px 22px;
+    background-repeat: no-repeat;
+}
+
+/* sheet label above the top-left corner, matching About's "// A-01" */
+#contact::after {
+    content: "// C-01";
+    position: absolute;
+    top: -26px;
+    left: 18px;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: #4387ce;
+    pointer-events: none;
 }
 
 #contact a {
@@ -2015,6 +2474,436 @@ body {
 /* ===== END Step 01 outlined ===== */
 
 
+/* ===== Split hero: intro on the left, numbered path 01–05 on the right =====
+   Inspired by two-column portfolio landings: who I am | where to go next.
+   Overrides the centered hero + 01/02/03 bracket above.
+   To revert: delete this block and restore index.html from ../backups/2026-12-30-before-hero-split/ */
+.hero {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    /* intro + steps are centered together as one unit */
+    gap: clamp(28px, 3vw, 48px);
+    /* tighter: the intro sits close to the steps */
+    text-align: left;
+    padding-top: 80px;
+    /* was 110px to clear the fixed nav, which is now commented out */
+}
+
+/* Smaller, calmer type for the split layout */
+.hero .hero-eyebrow {
+    font-size: clamp(0.95rem, 1.6vw, 1.3rem);
+}
+
+.hero .hero-name {
+    font-size: clamp(2.2rem, 5vw, 3.1rem);
+    margin-bottom: calc(1.4rem - 0.15em);
+}
+
+.hero .hero-role {
+    font-size: clamp(1rem, 1.8vw, 1.35rem);
+}
+
+.hero .hero-statement {
+    font-size: clamp(0.98rem, 1.6vw, 1.15rem);
+    margin-bottom: 0;
+}
+
+/* Compass tucks closer to the right edge (and a little smaller) so the centered hero clears it */
+.blueprint-zone .blueprint-mark--compass {
+    width: 220px;
+    height: 220px;
+    right: 2%;
+}
+
+/* Below ~1366px wide there isn't room beside the centered hero, so the compass steps aside */
+@media (min-width: 901px) and (max-width: 1365px) {
+    .blueprint-zone .blueprint-mark--compass {
+        display: none;
+    }
+}
+
+.hero-intro {
+    flex: 0 1 auto;
+    max-width: 600px;
+    /* shrink-wraps the text, so the gap to the steps is measured from the words themselves */
+    min-width: 0;
+}
+
+/* Path: a vertical "timeline" — a thin rail on the left with a node for each step */
+.hero .hero-steps {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 0 0 auto;
+    width: auto;
+    /* as wide as the longest step label */
+    margin: 0;
+    padding-left: 30px;
+}
+
+.hero-steps::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 26px;
+    bottom: 26px;
+    width: 2px;
+    background: linear-gradient(180deg, #4387ce, rgba(173, 199, 233, 0.2));
+    transform-origin: center top;
+    animation: heroRailIn 0.9s ease-out 0.5s backwards;
+}
+
+@keyframes heroRailIn {
+    from {
+        transform: scaleY(0);
+    }
+}
+
+.hero .hero-steps .hero-step {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    justify-self: auto;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 8px 16px 8px 12px;
+    border-width: 1.5px;
+    font-size: 1.1rem;
+    /* same size as the About section text */
+}
+
+.hero .hero-steps .hero-step-num {
+    font-size: 0.75rem;
+    padding-right: 12px;
+}
+
+/* node on the rail, lined up with each step */
+.hero-steps .hero-step::before {
+    content: "";
+    position: absolute;
+    left: -27px;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    margin-top: -5px;
+    border-radius: 50%;
+    border: 2px solid #4387ce;
+    background: #00296b;
+    transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+/* short tick from the node to the step, which stretches on hover */
+.hero-steps .hero-step::after {
+    content: "";
+    position: absolute;
+    left: -17px;
+    top: 50%;
+    width: 12px;
+    height: 2px;
+    margin-top: -1px;
+    background: rgba(173, 199, 233, 0.35);
+    transform-origin: left center;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.hero-steps .hero-step:hover,
+.hero-steps .hero-step:focus-visible {
+    transform: translateX(6px);
+    outline: none;
+}
+
+.hero-steps .hero-step:hover::before,
+.hero-steps .hero-step:focus-visible::before {
+    background: #adc7e9;
+    box-shadow: 0 0 12px rgba(67, 135, 206, 0.8);
+    transform: translateX(-6px);
+    /* node stays on the rail while the step slides right */
+}
+
+.hero-steps .hero-step:hover::after,
+.hero-steps .hero-step:focus-visible::after {
+    background: #4387ce;
+    transform: translateX(-6px) scaleX(1.5);
+}
+
+/* steps arrive one after another, top to bottom */
+.hero-steps .hero-step:nth-child(1) { animation-delay: 0.6s; }
+.hero-steps .hero-step:nth-child(2) { animation-delay: 0.75s; }
+.hero-steps .hero-step:nth-child(3) { animation-delay: 0.9s; }
+.hero-steps .hero-step:nth-child(4) { animation-delay: 1.05s; }
+.hero-steps .hero-step:nth-child(5) { animation-delay: 1.2s; }
+
+/* Tablet / phone: stack — intro on top, path underneath */
+@media (max-width: 900px) {
+    .hero {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 40px;
+        padding-top: 60px;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .hero-intro {
+        width: 100%;
+        max-width: 560px;
+        margin: 0 auto;
+        flex: none;
+    }
+
+    /* steps keep their desktop size: as wide as the longest label (not full-width bars),
+       lined up with the left edge of the intro text above */
+    .hero .hero-steps {
+        flex: none;
+        align-self: flex-start;
+        width: max-content;
+        max-width: 100%;
+        margin: 0 0 0 max(0px, calc((100% - 560px) / 2));
+        gap: 10px;
+    }
+}
+
+/* Phones: a touch tighter so the boxes feel like the desktop ones */
+@media (max-width: 600px) {
+    .hero {
+        gap: 32px;
+    }
+
+    .hero .hero-steps .hero-step {
+        padding: 7px 14px 7px 10px;
+        font-size: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-steps::before {
+        animation: none;
+    }
+
+    .hero-steps .hero-step,
+    .hero-steps .hero-step::before,
+    .hero-steps .hero-step::after {
+        transition: none;
+    }
+}
+
+/* ===== END Split hero ===== */
+
+
+/* ===== Section rail: the hero steps, docked on the left edge =====
+   Same boxes, font, size and hover as .hero-steps (rail line + node per step).
+   Hidden in the hero; the script adds .is-visible once the hero steps scroll away,
+   and .is-active on the section you're reading.
+   Wide screens (1600px+): full labels. Laptops: number boxes, label slides out on hover.
+   Phones: dots only.
+   To revert: delete this block, the .section-rail <nav> and its script in index.html. */
+.section-rail {
+    position: fixed;
+    left: 22px;
+    top: 50%;
+    z-index: 950;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-12px, -50%);
+    transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
+}
+
+.section-rail.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(0, -50%);
+}
+
+/* the rail line behind the nodes (same gradient as the hero rail) */
+.section-rail::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 20px;
+    bottom: 20px;
+    width: 2px;
+    background: linear-gradient(180deg, #4387ce, rgba(173, 199, 233, 0.2));
+}
+
+.rail-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-decoration: none;
+    outline: none;
+}
+
+/* node on the rail */
+.rail-dot {
+    position: relative;
+    flex: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid #4387ce;
+    background: #00296b;
+    transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+/* the step box — matches .hero-step (outlined, gradient fill on hover) */
+.rail-box {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px 8px 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #adc7e9;
+    background: rgba(0, 31, 82, 0.6);
+    /* a touch more solid than the hero so it reads over page content */
+    backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(173, 199, 233, 0.45);
+    border-radius: 5px;
+    white-space: nowrap;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* short tick from the node to the box, which stretches on hover */
+.rail-box::before {
+    content: "";
+    position: absolute;
+    left: -16px;
+    top: 50%;
+    width: 14px;
+    height: 2px;
+    margin-top: -1px;
+    background: rgba(173, 199, 233, 0.35);
+    transform-origin: left center;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+/* step number, same code font as the hero steps */
+.rail-num {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    opacity: 0.75;
+    padding-right: 12px;
+    border-right: 1px solid currentColor;
+    transition: padding 0.3s ease, border-color 0.3s ease;
+}
+
+.rail-text {
+    display: inline-block;
+    padding-left: 12px;
+    overflow: hidden;
+    transition: max-width 0.35s ease, opacity 0.25s ease, padding 0.35s ease;
+}
+
+/* hover / keyboard focus — same as the hero steps */
+.rail-link:hover .rail-box,
+.rail-link:focus-visible .rail-box {
+    transform: translateX(6px);
+    background: linear-gradient(135deg, #00509D, #4387ce);
+    border-color: aliceblue;
+    color: aliceblue;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.rail-link:hover .rail-box::before,
+.rail-link:focus-visible .rail-box::before {
+    background: #4387ce;
+    transform: translateX(-6px) scaleX(1.45);
+}
+
+.rail-link:hover .rail-dot,
+.rail-link:focus-visible .rail-dot {
+    background: #adc7e9;
+    box-shadow: 0 0 12px rgba(67, 135, 206, 0.8);
+}
+
+/* the section you're reading */
+.rail-link.is-active .rail-dot {
+    background: #4387ce;
+    border-color: #adc7e9;
+    box-shadow: 0 0 14px rgba(67, 135, 206, 0.9);
+    transform: scale(1.25);
+}
+
+.rail-link.is-active .rail-box {
+    border-color: #adc7e9;
+    color: aliceblue;
+}
+
+/* Laptops (below 1600px): full labels would cover the page content,
+   so the boxes show just the number and the label slides out on hover / focus */
+@media (max-width: 1599px) {
+    .rail-text {
+        max-width: 0;
+        opacity: 0;
+        padding-left: 0;
+    }
+
+    .rail-num {
+        padding-right: 0;
+        border-right-color: transparent;
+    }
+
+    .rail-link:hover .rail-text,
+    .rail-link:focus-visible .rail-text {
+        max-width: 220px;
+        opacity: 1;
+        padding-left: 12px;
+    }
+
+    .rail-link:hover .rail-num,
+    .rail-link:focus-visible .rail-num {
+        padding-right: 12px;
+        border-right-color: currentColor;
+    }
+}
+
+/* Phones: dots only, tucked closer to the edge */
+@media (max-width: 760px) {
+    .section-rail {
+        left: 6px;
+        gap: 18px;
+    }
+
+    .section-rail::before {
+        left: 4px;
+        top: 6px;
+        bottom: 6px;
+    }
+
+    .rail-dot {
+        width: 10px;
+        height: 10px;
+    }
+
+    .rail-box {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .section-rail,
+    .rail-dot,
+    .rail-box,
+    .rail-box::before,
+    .rail-num,
+    .rail-text {
+        transition: none;
+    }
+}
+
+/* ===== END Section rail ===== */
+
+
 /* ===== NEW: Scroll-up widget =====
    Bottom-right tile in the footer-node style. Hidden until you scroll past
    the hero; the thin bottom bar fills as you scroll down the page.
@@ -2107,4 +2996,4 @@ body {
     }
 }
 
-/* ===== END Scroll-up widget ===== */
+/* ===== END Scroll-up widget ===== */

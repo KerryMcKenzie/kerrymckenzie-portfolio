@@ -592,16 +592,105 @@ body {
 /* ===== END Return to Home ===== */
 
 
-/* ===== NEW: Page-wide grid theme (matches the home page) =====
-   To revert: delete this block. */
+/* ===== Blueprint background (matches the home page's hero + About) =====
+   A fixed drafting sheet behind the whole page: major/minor grid, faint linework,
+   and the slow "scan" band. Content scrolls over it.
+   Previous plain 48px grid is saved in ../backups/2026-12-30-before-projects-blueprint/ */
 body {
-    background:
-        linear-gradient(rgba(173, 199, 233, 0.045) 1px, transparent 1px) 0 0 / 48px 48px,
-        linear-gradient(90deg, rgba(173, 199, 233, 0.045) 1px, transparent 1px) 0 0 / 48px 48px,
-        linear-gradient(120deg, #00296b 35%, #003f88 45%, #00509d 100%);
+    background: linear-gradient(120deg, #00296b 35%, #003f88 45%, #00509d 100%);
+    background-attachment: fixed;
 }
 
-/* ===== END Page-wide grid theme ===== */
+.blueprint-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    /* major lines every 120px, minor lines every 24px, all lined up */
+    background-image:
+        linear-gradient(rgba(173, 199, 233, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(173, 199, 233, 0.14) 1px, transparent 1px),
+        linear-gradient(rgba(173, 199, 233, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(173, 199, 233, 0.05) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    background-position: center top;
+    /* soft vignette so the edges of the screen stay calm */
+    -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 45%, #000 50%, rgba(0, 0, 0, 0.35) 100%);
+    mask-image: radial-gradient(ellipse 90% 85% at 50% 45%, #000 50%, rgba(0, 0, 0, 0.35) 100%);
+}
+
+/* slow "scan" band drifting down the screen */
+.blueprint-scan {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -160px;
+    height: 160px;
+    background: linear-gradient(transparent, rgba(173, 199, 233, 0.06), transparent);
+    animation: blueprint-scan 14s linear infinite;
+}
+
+@keyframes blueprint-scan {
+    to {
+        transform: translateY(calc(100vh + 160px));
+    }
+}
+
+/* faint architectural linework */
+.blueprint-mark {
+    position: absolute;
+    fill: none;
+    stroke: rgba(173, 199, 233, 0.22);
+    stroke-width: 1;
+}
+
+.blueprint-mark * {
+    vector-effect: non-scaling-stroke;
+}
+
+.blueprint-mark--compass {
+    width: 260px;
+    height: 260px;
+    top: 14%;
+    right: 4%;
+}
+
+.blueprint-ring {
+    transform-origin: 100px 100px;
+    animation: blueprint-turn 60s linear infinite;
+}
+
+@keyframes blueprint-turn {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.blueprint-mark--arc {
+    width: 200px;
+    height: 200px;
+    bottom: 6%;
+    left: 3%;
+}
+
+@media (max-width: 760px) {
+    .blueprint-mark {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .blueprint-scan {
+        display: none;
+    }
+
+    .blueprint-ring {
+        animation: none;
+    }
+}
+
+/* ===== END Blueprint background ===== */
 
 
 /* ===== NEW: "//" marker on Return to Home (matches the nav links) =====

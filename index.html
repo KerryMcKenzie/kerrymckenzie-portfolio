@@ -10,6 +10,73 @@
 </head>
 
 <body>
+    <!-- Fixed Navigation: COMMENTED OUT — the hero steps (01–05) now do this job.
+         To restore: remove the comment markers around the <nav> below, and set .hero padding-top back to 110px.
+    <nav class="fixed-nav">
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#value-cases">Value</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="Kerry McKenzie Resume 2027.pdf" target="blank">Resume</a></li>
+            <li><a href="#contact">Contact</a></li>
+
+        </ul>
+    </nav>
+    END Fixed Navigation -->
+
+    <!-- ===== Section rail: a slim 01–05 timeline docked on the left edge =====
+         Hidden while the hero steps are on screen; fades in once they scroll away.
+         The dot for the section you're reading lights up. Script + CSS are marked "Section rail". -->
+    <nav class="section-rail" aria-label="Section navigation">
+        <a href="#about" class="rail-link" data-section="about">
+            <span class="rail-dot" aria-hidden="true"></span>
+            <span class="rail-box"><span class="rail-num">01</span><span class="rail-text">About</span></span>
+        </a>
+        <a href="#value-cases" class="rail-link" data-section="value-cases">
+            <span class="rail-dot" aria-hidden="true"></span>
+            <span class="rail-box"><span class="rail-num">02</span><span class="rail-text">Business Impact</span></span>
+        </a>
+        <a href="projects.html" class="rail-link">
+            <span class="rail-dot" aria-hidden="true"></span>
+            <span class="rail-box"><span class="rail-num">03</span><span class="rail-text">Projects</span></span>
+        </a>
+        <a href="Kerry%20McKenzie%20Resume%202027.pdf" target="_blank" class="rail-link">
+            <span class="rail-dot" aria-hidden="true"></span>
+            <span class="rail-box"><span class="rail-num">04</span><span class="rail-text">Resume</span></span>
+        </a>
+        <a href="#contact" class="rail-link" data-section="contact">
+            <span class="rail-dot" aria-hidden="true"></span>
+            <span class="rail-box"><span class="rail-num">05</span><span class="rail-text">Contact</span></span>
+        </a>
+    </nav>
+    <!-- ===== END Section rail ===== -->
+
+
+    <!-- ===== Blueprint zone: one drafting-sheet grid behind the hero + About =====
+         Previous version is saved in ../backups/2026-12-30-before-blueprint/ -->
+    <div class="blueprint-zone">
+    <div class="blueprint-bg" aria-hidden="true">
+        <span class="blueprint-scan"></span>
+        <!-- compass: dashed outer ring (slowly turns), inner circle, center-line crosshair, tick marks -->
+        <svg class="blueprint-mark blueprint-mark--compass" viewBox="0 0 200 200">
+            <g class="blueprint-ring">
+                <circle cx="100" cy="100" r="92" stroke-dasharray="6 5" />
+                <path d="M100 2v10M100 188v10M2 100h10M188 100h10" />
+            </g>
+            <circle cx="100" cy="100" r="58" />
+            <path d="M100 30v140M30 100h140" stroke-dasharray="14 4 2 4" />
+            <circle cx="100" cy="100" r="3" />
+        </svg>
+        <!-- arc: quarter arc with radius line and end ticks -->
+        <svg class="blueprint-mark blueprint-mark--arc" viewBox="0 0 200 200">
+            <path d="M20 180A160 160 0 0 1 180 20" stroke-dasharray="6 5" />
+            <path d="M20 180L180 20" />
+            <path d="M20 180h160M20 20v160" stroke-dasharray="2 6" />
+            <path d="M14 180h12M180 14v12" />
+            <circle cx="20" cy="180" r="3" />
+        </svg>
+    </div>
+
     <!-- Hero Section -->
     <div class="hero">
         <!-- Decorative background: faint grid + drifting glow orbs -->
@@ -19,38 +86,42 @@
             <span class="hero-orb hero-orb--3"></span>
         </div>
 
-        <p class="hero-eyebrow">// Hello, I'm</p>
-        <h1 class="hero-name">Kerry McKenzie</h1>
-        <p class="hero-role">Solutions Consultant, Fintech Software<span class="hero-cursor" aria-hidden="true"></span>
-        </p>
+        <!-- ===== Split hero: who I am (left) + numbered path 01–05 (right) =====
+             Previous centered hero with the 01/02/03 bracket is saved in ../backups/2026-12-30-before-hero-split/ -->
+        <div class="hero-intro">
+            <p class="hero-eyebrow">// Hello, I'm</p>
+            <h1 class="hero-name">Kerry McKenzie</h1>
+            <p class="hero-role">Solutions Consultant, Fintech Software<span class="hero-cursor"
+                    aria-hidden="true"></span>
+            </p>
 
-        <p class="hero-statement">I align technical solutions to <span class="hero-highlight">strategic business
-                value.</span></p>
-        <br>
+            <p class="hero-statement">I align technical solutions to <span class="hero-highlight">strategic business
+                    value.</span></p>
+        </div>
 
-        <!-- ===== NEW: numbered two-step path (01 About -> 02 Value) =====
-             To revert: delete this .hero-steps block, and uncomment the ORIGINAL block below. -->
-        <div class="hero-steps">
+        <nav class="hero-steps" aria-label="Site sections">
             <a href="#about" class="hero-step hero-step--primary">
                 <span class="hero-step-num">01</span>
-                <span class="hero-step-label">About My Background</span>
+                <span class="hero-step-label">My Background</span>
             </a>
-            <span class="hero-step-line" aria-hidden="true"></span>
             <a href="#value-cases" class="hero-step hero-step--secondary">
                 <span class="hero-step-num">02</span>
-                <span class="hero-step-label">View Business Impact</span>
+                <span class="hero-step-label">Business Impact</span>
             </a>
-
-            <!-- ===== NEW: Step 03 (Projects) =====
-                 To revert: delete from here down to "END Step 03" (and its CSS block in styles.css). -->
-            <span class="hero-step-merge" aria-hidden="true"></span>
             <a href="projects.html" class="hero-step hero-step--tertiary">
                 <span class="hero-step-num">03</span>
-                <span class="hero-step-label">See Projects in Action</span>
+                <span class="hero-step-label">Projects in Action</span>
             </a>
-            <!-- ===== END Step 03 ===== -->
-        </div>
-        <!-- ===== END NEW ===== -->
+            <a href="Kerry%20McKenzie%20Resume%202027.pdf" target="_blank" class="hero-step hero-step--tertiary">
+                <span class="hero-step-num">04</span>
+                <span class="hero-step-label">View Resume</span>
+            </a>
+            <a href="#contact" class="hero-step hero-step--tertiary">
+                <span class="hero-step-num">05</span>
+                <span class="hero-step-label">Contact Me</span>
+            </a>
+        </nav>
+        <!-- ===== END Split hero ===== -->
 
         <!-- ===== ORIGINAL (kept for easy revert) =====
         <div class="hero-cta-row">
@@ -64,18 +135,6 @@
 
         <!-- <a href="#about" class="hero-scroll" aria-label="Scroll to About section"></a> -->
     </div>
-
-    <!-- Fixed Navigation -->
-    <nav class="fixed-nav">
-        <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#value-cases">Value</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="Kerry McKenzie Resume 2027.pdf" target="blank">Resume</a></li>
-            <li><a href="#contact">Contact</a></li>
-
-        </ul>
-    </nav>
 
     <!-- About Section -->
     <section id="about">
@@ -158,18 +217,33 @@
             </div>
 
         </div>
+
+        <!-- blueprint dimension line -->
+        <div class="blueprint-dim" aria-hidden="true"><span>// 900</span></div>
     </section>
+    </div>
+    <!-- ===== END Blueprint zone ===== -->
 
     <!-- value-cases Section -->
     <section id="value-cases">
         <h2>Business-Value Success Stories</h2>
         <p class="tours">These are a small sampling of value cases where our solutions have driven significant business
             impact.</p>
-        <div class="value-cases-grid">
+        <!-- Scrolling "growing card" gallery: hover (desktop) or Read More (touch/keyboard) widens a card.
+             Previous 2-column grid is saved in ../backups/2026-12-30-before-value-gallery/ -->
+        <div class="value-cases-gallery">
+        <button type="button" class="gallery-nav gallery-nav--prev" aria-label="Previous case">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+        </button>
+        <button type="button" class="gallery-nav gallery-nav--next" aria-label="Next case">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+        </button>
+        <div class="value-cases-track" tabindex="0" role="region" aria-label="Value case gallery">
             <!-- Card 1 -->
             <article class="value-cases-card">
                 <h3>Emburse | CPG Food Manufacturer Automates Accounts Payables</h3>
                 <div class="value-case-solutions">
+                    <span class="solutions-label">Solutions:</span>
                     <span class="tag">AP Invoice</span>
                     <span class="tag">Virtual Card</span>
                     <span class="tag">REST API</span>
@@ -215,6 +289,7 @@
             <article class="value-cases-card">
                 <h3>Emburse | SaaS Company Adopts an Expense and Reimbursement Solution</h3>
                 <div class="value-case-solutions">
+                    <span class="solutions-label">Solutions:</span>
                     <span class="tag">Travel &amp; Expense</span>
                     <span class="tag">Card</span>
                     <span class="tag">Partner Integration</span>
@@ -260,6 +335,7 @@
             <article class="value-cases-card">
                 <h3>Coupa | HVAC Manufacturer Steamlines Their Accounts Payables Solutions</h3>
                 <div class="value-case-solutions">
+                    <span class="solutions-label">Solutions:</span>
                     <span class="tag">Procure-to-Pay</span>
                     <span class="tag">Supplier Catalog</span>
                     <span class="tag">REST API</span>
@@ -305,6 +381,7 @@
             <article class="value-cases-card">
                 <h3>Coupa | Electric Components Manufacturer Adopts Procure-to-Pay Solution</h3>
                 <div class="value-case-solutions">
+                    <span class="solutions-label">Solutions:</span>
                     <span class="tag">Procure-to-Pay</span>
                     <span class="tag">Invoice</span>
                     <span class="tag">API Orchestration</span>
@@ -314,7 +391,7 @@
                     <div class="value-case-logo value-case-logo--coupa">
                         <img src="images/coupa-logo.png" alt="Coupa logo" loading="lazy">
                     </div>
-                    <button type="button" class="read-more-btn" aria-expanded="false" aria-controls="value-case-3">
+                    <button type="button" class="read-more-btn" aria-expanded="false" aria-controls="value-case-4">
                         <span class="read-more-label">Read More</span> <span class="read-more-arrow"
                             aria-hidden="true"><svg viewBox="0 0 24 24">
                                 <path d="M9 6l6 6-6 6" />
@@ -322,7 +399,7 @@
                     </button>
                 </div>
 
-                <div class="value-case-details" id="value-case-3">
+                <div class="value-case-details" id="value-case-4">
                     <div class="value-case-details-inner">
                         <p>An enterprise-level electrical components manufacturer plans to adopt a Procure-to-Pay and
                             Invoicing solution. During discovery, we uncovered a broader need to connect multiple
@@ -352,6 +429,7 @@
             <article class="value-cases-card">
                 <h3>Emburse | Global Payments & Reimbursements Launch</h3>
                 <div class="value-case-solutions">
+                    <span class="solutions-label">Solutions:</span>
                     <span class="tag">Sales Enablement</span>
                     <span class="tag">Reimbursements</span>
                     <span class="tag">Web App</span>
@@ -395,6 +473,7 @@
             <article class="value-cases-card">
                 <h3>Emburse | Professional Services, Enterprise Expense Management</h3>
                 <div class="value-case-solutions">
+                    <span class="solutions-label">Solutions:</span>
                     <span class="tag">Expense Management</span>
                     <span class="tag">Reimbursements</span>
                     <span class="tag">Corporate Cards</span>
@@ -404,7 +483,7 @@
                     <div class="value-case-logo">
                         <img src="images/emburse-logo.png" alt="Emburse logo" loading="lazy">
                     </div>
-                    <button type="button" class="read-more-btn" aria-expanded="false" aria-controls="value-case-5">
+                    <button type="button" class="read-more-btn" aria-expanded="false" aria-controls="value-case-6">
                         <span class="read-more-label">Read More</span> <span class="read-more-arrow"
                             aria-hidden="true"><svg viewBox="0 0 24 24">
                                 <path d="M9 6l6 6-6 6" />
@@ -412,7 +491,7 @@
                     </button>
                 </div>
 
-                <div class="value-case-details" id="value-case-5">
+                <div class="value-case-details" id="value-case-6">
                     <div class="value-case-details-inner">
                         <p>I worked with a large law firm operating across 20+ offices in the US and Canada. They
                             struggled with fragmented expense processes, cross-border employee reimbursements,
@@ -440,6 +519,7 @@
             <article class="value-cases-card">
                 <h3>Elavon | Window Covering Retailer Integrates eCommerce Solutions</h3>
                 <div class="value-case-solutions">
+                    <span class="solutions-label">Solutions:</span>
                     <span class="tag">eCommerce</span>
                     <span class="tag">Checkout.js</span>
                     <span class="tag">Software Development Kit (SDK)</span>
@@ -449,7 +529,7 @@
                     <div class="value-case-logo value-case-logo--elavon">
                         <img src="images/elavon-logo.png" alt="Elavon logo" loading="lazy">
                     </div>
-                    <button type="button" class="read-more-btn" aria-expanded="false" aria-controls="value-case-4">
+                    <button type="button" class="read-more-btn" aria-expanded="false" aria-controls="value-case-7">
                         <span class="read-more-label">Read More</span> <span class="read-more-arrow"
                             aria-hidden="true"><svg viewBox="0 0 24 24">
                                 <path d="M9 6l6 6-6 6" />
@@ -457,7 +537,7 @@
                     </button>
                 </div>
 
-                <div class="value-case-details" id="value-case-4">
+                <div class="value-case-details" id="value-case-7">
                     <div class="value-case-details-inner">
                         <p>A national Window Covering and Blinds online retailer, was implementing and
                             migrating from
@@ -481,6 +561,7 @@
             <article class="value-cases-card">
                 <h3>Elavon | Shopping App Integrates Embedded Payments API & Omnichannel Integration</h3>
                 <div class="value-case-solutions">
+                    <span class="solutions-label">Solutions:</span>
                     <span class="tag">eCommerce</span>
                     <span class="tag">SDK</span>
                     <span class="tag">REST API</span>
@@ -490,7 +571,7 @@
                     <div class="value-case-logo value-case-logo--elavon">
                         <img src="images/elavon-logo.png" alt="Elavon logo" loading="lazy">
                     </div>
-                    <button type="button" class="read-more-btn" aria-expanded="false" aria-controls="value-case-4">
+                    <button type="button" class="read-more-btn" aria-expanded="false" aria-controls="value-case-8">
                         <span class="read-more-label">Read More</span> <span class="read-more-arrow"
                             aria-hidden="true"><svg viewBox="0 0 24 24">
                                 <path d="M9 6l6 6-6 6" />
@@ -498,7 +579,7 @@
                     </button>
                 </div>
 
-                <div class="value-case-details" id="value-case-4">
+                <div class="value-case-details" id="value-case-8">
                     <div class="value-case-details-inner">
                         <p>A grocery shopping application was launching both a mobile and web-based
                             shopping experience. They needed native payment gateway integration, Apple Pay and Google
@@ -524,8 +605,11 @@
                 </div>
             </article>
 
-
-
+        </div>
+        <div class="gallery-status" aria-hidden="true">
+            <span class="gallery-count">// 01 / 08</span>
+            <span class="gallery-progress"><span class="gallery-progress-bar"></span></span>
+        </div>
         </div>
     </section>
 
@@ -593,16 +677,185 @@
 
     <!-- <embed src="" type=""> -->
 
-    <!-- Value Cases: "Read More" expand/collapse widget -->
+    <!-- Value Cases: scrolling "growing card" gallery
+         Hover (desktop) or Read More (touch/keyboard/click) widens a card. One card open at a time. -->
     <script>
-        document.querySelectorAll('.read-more-btn').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                var card = btn.closest('.value-cases-card');
-                var isOpen = card.classList.toggle('is-open');
+        (function () {
+            var gallery = document.querySelector('.value-cases-gallery');
+            if (!gallery) return;
+            var track = gallery.querySelector('.value-cases-track');
+            var cards = Array.prototype.slice.call(track.querySelectorAll('.value-cases-card'));
+            var prev = gallery.querySelector('.gallery-nav--prev');
+            var next = gallery.querySelector('.gallery-nav--next');
+            var count = gallery.querySelector('.gallery-count');
+            var bar = gallery.querySelector('.gallery-progress-bar');
+            var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+            var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+
+            function setOpen(card, isOpen) {
+                var btn = card.querySelector('.read-more-btn');
+                card.classList.toggle('is-open', isOpen);
                 btn.setAttribute('aria-expanded', isOpen);
                 btn.querySelector('.read-more-label').textContent = isOpen ? 'Read Less' : 'Read More';
+                if (!isOpen) delete card.dataset.pinned;
+            }
+
+            function open(card) {
+                cards.forEach(function (c) { if (c !== card && c.classList.contains('is-open')) setOpen(c, false); });
+                if (card.classList.contains('is-open')) return;
+                setOpen(card, true);
+                // once the card has finished widening, make sure it isn't cut off at the edge
+                var done = false;
+                function reveal(e) {
+                    if (done || (e && e.propertyName !== 'flex-basis')) return;
+                    done = true;
+                    card.removeEventListener('transitionend', reveal);
+                    onScroll(); // row width changed: refresh arrows / counter
+                    if (card.classList.contains('is-open')) reveal_(card);
+                }
+                card.addEventListener('transitionend', reveal);
+                setTimeout(reveal, 600); // fallback when transitions are off (reduced motion)
+            }
+
+            // Scroll the gallery sideways only (never the page) so the whole open card is in view.
+            // Uses layout sizes (offsetLeft / offsetWidth), not the on-screen box, so the 4% "pop" scale
+            // doesn't inflate the distance.
+            function reveal_(card) {
+                var margin = 24;
+                var left = card.offsetLeft - track.offsetLeft;
+                var right = left + card.offsetWidth;
+                var viewL = track.scrollLeft, viewR = viewL + track.clientWidth;
+                var target = null;
+                if (right > viewR - margin) target = Math.min(right - track.clientWidth + margin, left - margin);
+                else if (left < viewL + margin) target = left - margin;
+                if (target === null) return;
+                autoScrolling = true; // cards slide under a still mouse: don't treat that as hovering a new card
+                clearTimeout(autoTimer);
+                autoTimer = setTimeout(function () { autoScrolling = false; }, 700);
+                track.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
+            }
+            var autoScrolling = false, autoTimer;
+
+            cards.forEach(function (card) {
+                card.querySelector('.read-more-btn').addEventListener('click', function () {
+                    if (card.classList.contains('is-open') && card.dataset.pinned) {
+                        setOpen(card, false);
+                    } else {
+                        open(card);
+                        card.dataset.pinned = 'true'; // stays open after the mouse leaves
+                    }
+                });
             });
-        });
+
+            // Hover: driven by real mouse movement only. When the row scrolls or a card resizes, the browser
+            // fires enter/leave events even though the mouse never moved — that used to open the next card.
+            if (canHover) {
+                var hoverCard = null, timer, lastX = -1, lastY = -1;
+                function hoverTo(card) {
+                    if (card === hoverCard) return;
+                    clearTimeout(timer);
+                    if (hoverCard && hoverCard.classList.contains('is-open') && !hoverCard.dataset.pinned) {
+                        setOpen(hoverCard, false);
+                    }
+                    hoverCard = card;
+                    if (card) timer = setTimeout(function () { open(card); }, 150); // hover intent: no flicker on fast sweeps
+                }
+                track.addEventListener('mousemove', function (e) {
+                    if (e.clientX === lastX && e.clientY === lastY) return; // synthetic move after a scroll
+                    lastX = e.clientX; lastY = e.clientY;
+                    if (autoScrolling) return;
+                    hoverTo(e.target.closest('.value-cases-card'));
+                });
+                track.addEventListener('mouseleave', function () {
+                    lastX = lastY = -1;
+                    hoverTo(null);
+                });
+            }
+
+            function step() {
+                // width of a closed card (layout size, so an open or "popped" card doesn't skew it)
+                var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+                var closed = cards.filter(function (c) { return !c.classList.contains('is-open'); })[0] || cards[0];
+                return closed.offsetWidth + gap;
+            }
+            prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
+            next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+
+            var ticking = false;
+            function update() {
+                ticking = false;
+                var left = track.getBoundingClientRect().left;
+                var index = 0;
+                cards.forEach(function (c, i) {
+                    if (c.getBoundingClientRect().right - left <= 40) index = i + 1; // cards scrolled past
+                });
+                index = Math.min(index, cards.length - 1);
+                var max = track.scrollWidth - track.clientWidth;
+                var atEnd = track.scrollLeft >= max - 2;
+                if (atEnd) index = cards.length - 1;
+                count.textContent = '// ' + pad(index + 1) + ' / ' + pad(cards.length);
+                bar.style.width = (max > 0 ? (track.scrollLeft / max) * 100 : 100) + '%';
+                prev.disabled = track.scrollLeft <= 2;
+                next.disabled = atEnd;
+            }
+            function onScroll() {
+                if (!ticking) { ticking = true; requestAnimationFrame(update); }
+            }
+            track.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', onScroll);
+            update();
+        })();
+    </script>
+
+    <!-- Section rail: show it once the hero steps are gone, light up the current section, smooth-scroll on click -->
+    <script>
+        (function () {
+            var rail = document.querySelector('.section-rail');
+            if (!rail) return;
+            var steps = document.querySelector('.hero-steps');
+            var links = Array.prototype.slice.call(rail.querySelectorAll('.rail-link[data-section]'));
+            var sections = links.map(function (a) { return document.getElementById(a.dataset.section); });
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+            var ticking = false;
+
+            function update() {
+                ticking = false;
+                // visible once the hero steps have scrolled up and out of view
+                var show = !steps || steps.getBoundingClientRect().bottom < 0;
+                rail.classList.toggle('is-visible', show);
+
+                // current section = the last one whose top has passed 40% down the screen
+                var line = window.innerHeight * 0.4;
+                var active = -1;
+                sections.forEach(function (s, i) {
+                    if (s && s.getBoundingClientRect().top <= line) active = i;
+                });
+                var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+                if (atBottom) active = sections.length - 1; // short last section: light it when the page ends
+                links.forEach(function (a, i) {
+                    var on = i === active;
+                    a.classList.toggle('is-active', on);
+                    if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+                });
+            }
+
+            function onScroll() {
+                if (!ticking) { ticking = true; requestAnimationFrame(update); }
+            }
+            window.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', onScroll);
+            update();
+
+            links.forEach(function (a, i) {
+                a.addEventListener('click', function (e) {
+                    if (!sections[i]) return;
+                    e.preventDefault();
+                    sections[i].scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
+                    history.replaceState(null, '', '#' + a.dataset.section);
+                    if (e.detail) a.blur(); // mouse clicks only; keyboard users keep their place on the rail
+                });
+            });
+        })();
     </script>
 
     <!-- About section: reveal each row separately as it scrolls into view -->

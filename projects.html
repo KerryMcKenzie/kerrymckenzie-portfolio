@@ -7,6 +7,29 @@
 </head>
 
 <body>
+    <!-- ===== Blueprint background (same drafting sheet as the home page) ===== -->
+    <div class="blueprint-bg" aria-hidden="true">
+        <span class="blueprint-scan"></span>
+        <!-- compass: dashed outer ring (slowly turns), inner circle, center-line crosshair, tick marks -->
+        <svg class="blueprint-mark blueprint-mark--compass" viewBox="0 0 200 200">
+            <g class="blueprint-ring">
+                <circle cx="100" cy="100" r="92" stroke-dasharray="6 5" />
+                <path d="M100 2v10M100 188v10M2 100h10M188 100h10" />
+            </g>
+            <circle cx="100" cy="100" r="58" />
+            <path d="M100 30v140M30 100h140" stroke-dasharray="14 4 2 4" />
+            <circle cx="100" cy="100" r="3" />
+        </svg>
+        <!-- arc: quarter arc with radius line and end ticks -->
+        <svg class="blueprint-mark blueprint-mark--arc" viewBox="0 0 200 200">
+            <path d="M20 180A160 160 0 0 1 180 20" stroke-dasharray="6 5" />
+            <path d="M20 180L180 20" />
+            <path d="M20 180h160M20 20v160" stroke-dasharray="2 6" />
+            <path d="M14 180h12M180 14v12" />
+            <circle cx="20" cy="180" r="3" />
+        </svg>
+    </div>
+    <!-- ===== END Blueprint background ===== -->
 
 
     <!-- Projects Container -->
