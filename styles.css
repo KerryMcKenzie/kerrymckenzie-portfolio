@@ -21,7 +21,7 @@
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     /* this bacground linear gradient applies to entire webpage */
-    background: linear-gradient(120deg, #00296b 35%, #003f88 45%, #00509d 100%);
+    background: linear-gradient(120deg, #00296b 60%, #003f88 75%, #00509d 100%);
     color: aliceblue;
     overflow-x: hidden;
     /* below adds linear gradient to entire page up and down */
@@ -944,7 +944,7 @@ section h2 {
     /* keeps the text crisp over the grid lines */
 }
 
-/* dimension line under the About text: |—— // 900 ——| */
+/* dimension line under the About text: |—— // 960 ——| */
 .blueprint-dim {
     max-width: 900px;
     margin: 3rem auto 0;
@@ -1033,6 +1033,83 @@ section h2 {
     }
 }
 
+/* People: a subtle, slow "breathe" — the front figure brightens, then the back figure follows.
+   They only dim to 55%, never fully fade. */
+.about-icon--people .people-front,
+.about-icon--people .people-back {
+    animation: aboutPeopleFade 6s ease-in-out infinite;
+}
+
+.about-icon--people .people-back {
+    animation-delay: 1s;
+    /* follows a beat after the front figure */
+}
+
+@keyframes aboutPeopleFade {
+    0% {
+        opacity: 0.55;
+    }
+
+    22%,
+    78% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.55;
+    }
+}
+
+/* Card: swipes side to side, like running it through a card reader */
+.about-icon--card svg {
+    overflow: visible;
+    /* the swipe moves past the icon's edges; don't clip it */
+}
+
+.about-icon--card .card-body {
+    animation: aboutCardSwipe 3.5s ease-in-out infinite;
+}
+
+/* quick swipe to the right (no fade), a short pause, then it eases back into place */
+@keyframes aboutCardSwipe {
+
+    0%,
+    50% {
+        transform: translateX(0);
+        animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+        /* fast, decisive swipe */
+    }
+
+    62%,
+    70% {
+        transform: translateX(5px);
+        animation-timing-function: ease-in-out;
+    }
+
+    90%,
+    100% {
+        transform: translateX(0);
+    }
+}
+
+/* Bridge: draws in once as the row appears (see the reveal rules below), then stays put
+   while a small "car" crosses the deck on a loop — no fades. */
+.about-icon--bridge .bridge-car {
+    fill: #adc7e9;
+    stroke: none;
+    animation: aboutBridgeCar 3s ease-in-out infinite;
+}
+
+@keyframes aboutBridgeCar {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(20px);
+    }
+}
+
 /* --- Reveal animation (only applies once the script adds .reveal-ready) ---
    Each row is revealed separately as it scrolls into view. The script sets
    --d (start delay) on each row so rows entering together still play in order. */
@@ -1099,8 +1176,16 @@ section h2 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .about-icon--gear svg {
+
+    .about-icon--gear svg,
+    .about-icon--people .people-front,
+    .about-icon--people .people-back,
+    .about-icon--card .card-body {
         animation: none;
+    }
+
+    .about-icon--bridge .bridge-car {
+        display: none;
     }
 
     .about-list.reveal-ready .about-item p,
@@ -1246,11 +1331,13 @@ section h2 {
     scroll-snap-align: start;
     display: flex;
     flex-direction: column;
-    background: rgba(255, 255, 255, 0.1);
+    /* background: #0f5bac; */
+background:#125092;
     padding: 28px;
     border-radius: 5px;
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    /* border: #4387ce; */
+    border: 1px solid #125092;
     transition: flex-basis 0.45s ease, height 0.45s ease, transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease;
     /* the transform curve overshoots slightly, so the open card "pops" */
 }
@@ -1271,7 +1358,10 @@ section h2 {
 .value-cases-card.is-open {
     transform: translateY(-10px);
     box-shadow: 0 5px 15px rgba(173, 199, 233, 0.4);
-    background: rgba(255, 255, 255, 0.15);
+    /* background: #4387ce; */
+    /* background: #3379C3; */
+    background: #125092;
+
 }
 
 /* Pop-out: the open card scales up, lifts, and glows above its neighbors */
@@ -1279,8 +1369,10 @@ section h2 {
     position: relative;
     z-index: 3;
     transform: translateY(-12px) scale(1.04);
-    background: rgba(255, 255, 255, 0.18);
-    border-color: rgba(173, 199, 233, 0.6);
+    /* background: #0d6acc;
+    border-color: #0d6acc; */
+    background: #125092;
+    border-color: #125092;
     box-shadow:
         0 18px 40px rgba(0, 20, 60, 0.55),
         0 0 28px rgba(67, 135, 206, 0.45);
@@ -2125,19 +2217,15 @@ iframe {
     padding: 0px 0px;
 }
 
-/* ===== NEW: Page-wide grid theme =====
-   Same 48px grid as the hero, very faint, drawn behind the whole page.
-   It starts at the top-left corner, so it lines up with the hero's grid
-   (which reads as a soft "spotlight" there).
-   To revert: delete this block. */
+/* ===== Page background: fixed gradient (matches styles-projects.css) =====
+   The gradient stays put while the page scrolls, instead of stretching over the whole page.
+   (The old faint 48px grid that lived here is gone — the blueprint layer now draws the grid.) */
 body {
-    background:
-        linear-gradient(rgba(173, 199, 233, 0.045) 1px, transparent 1px) 0 0 / 48px 48px,
-        linear-gradient(90deg, rgba(173, 199, 233, 0.045) 1px, transparent 1px) 0 0 / 48px 48px,
-        linear-gradient(120deg, #00296b 35%, #003f88 45%, #00509d 100%);
+    background: linear-gradient(120deg, #00296b 60%, #003f88 75%, #00509d 100%);
+    background-attachment: fixed;
 }
 
-/* ===== END Page-wide grid theme ===== */
+/* ===== END Page background ===== */
 
 
 /* ===== NEW: Technical footer =====
@@ -2672,11 +2760,25 @@ body {
 }
 
 /* steps arrive one after another, top to bottom */
-.hero-steps .hero-step:nth-child(1) { animation-delay: 0.6s; }
-.hero-steps .hero-step:nth-child(2) { animation-delay: 0.75s; }
-.hero-steps .hero-step:nth-child(3) { animation-delay: 0.9s; }
-.hero-steps .hero-step:nth-child(4) { animation-delay: 1.05s; }
-.hero-steps .hero-step:nth-child(5) { animation-delay: 1.2s; }
+.hero-steps .hero-step:nth-child(1) {
+    animation-delay: 0.6s;
+}
+
+.hero-steps .hero-step:nth-child(2) {
+    animation-delay: 0.75s;
+}
+
+.hero-steps .hero-step:nth-child(3) {
+    animation-delay: 0.9s;
+}
+
+.hero-steps .hero-step:nth-child(4) {
+    animation-delay: 1.05s;
+}
+
+.hero-steps .hero-step:nth-child(5) {
+    animation-delay: 1.2s;
+}
 
 /* Tablet / phone: stack — intro on top, path underneath */
 @media (max-width: 900px) {

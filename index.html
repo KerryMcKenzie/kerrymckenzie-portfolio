@@ -91,7 +91,7 @@
             <!-- .hero-sheet: drawing-sheet frame (corner crop marks + "// H-01" label), like the About section -->
             <div class="hero-sheet">
             <div class="hero-intro">
-                <p class="hero-eyebrow">// Hello, I'm</p>
+                <p class="hero-eyebrow">Hello, I'm</p>
                 <h1 class="hero-name">Kerry McKenzie</h1>
                 <p class="hero-role">Solutions Consultant, Fintech Software<span class="hero-cursor"
                         aria-hidden="true"></span>
@@ -151,12 +151,17 @@
 
                 <!-- 1. Team / partnership -->
                 <div class="about-item">
-                    <span class="about-icon" aria-hidden="true">
+                    <span class="about-icon about-icon--people" aria-hidden="true">
                         <svg viewBox="0 0 24 24">
-                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                            <circle cx="9" cy="7" r="4" />
-                            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                            <!-- front person fades in, then the back person joins -->
+                            <g class="people-front">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                            </g>
+                            <g class="people-back">
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                            </g>
                         </svg>
                     </span>
                     <p> In the sales cycle, I'm the technical bridge between a customer's business needs and the
@@ -169,11 +174,14 @@
 
                 <!-- 2. Payments experience -->
                 <div class="about-item">
-                    <span class="about-icon" aria-hidden="true">
+                    <span class="about-icon about-icon--card" aria-hidden="true">
                         <svg viewBox="0 0 24 24">
-                            <rect x="2" y="5" width="20" height="14" rx="2" />
-                            <path d="M2 10h20" />
-                            <path d="M6 15h4" />
+                            <!-- card swipes side to side, like running it through a card reader -->
+                            <g class="card-body">
+                                <rect x="2" y="5" width="20" height="14" rx="2" />
+                                <path d="M2 10h20" />
+                                <path d="M6 15h4" />
+                            </g>
                         </svg>
                     </span>
                     <p>Over the past eight years, I've driven customer value across the fintech payments and spend
@@ -216,6 +224,8 @@
                             <path pathLength="1" d="M2 8h20" />
                             <path pathLength="1" d="M2 17h3a7 7 0 0 1 14 0h3" />
                             <path pathLength="1" d="M5 8v9M19 8v9M9 8v2.7M15 8v2.7M12 8v2" />
+                            <!-- a small "car" crosses the deck, looping -->
+                            <circle class="bridge-car" cx="2" cy="5.5" r="1.7" />
                         </svg>
                     </span>
                     <p>My strength is getting prospects across the bridge, connecting technical capability to the
