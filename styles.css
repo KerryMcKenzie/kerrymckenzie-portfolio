@@ -900,8 +900,9 @@ section h2 {
     margin: 10px auto;
 }
 
-/* crop marks: four corner L-brackets framing the section like a drawing sheet */
-#about::before {
+/* crop marks: four corner L-brackets framing a block like a drawing sheet (About + hero sheet) */
+#about::before,
+.hero-sheet::before {
     content: "";
     position: absolute;
     inset: 40px 0;
@@ -919,9 +920,10 @@ section h2 {
     background-repeat: no-repeat;
 }
 
-/* sheet label beside the top-left crop mark */
-#about::after {
-    content: "// A-01";
+/* sheet label beside the top-left crop mark (About + hero sheet) */
+#about::after,
+.hero-sheet::after {
+    content: "// S-01";
     position: absolute;
     top: 48px;
     left: 34px;
@@ -1700,7 +1702,7 @@ section h2 {
 
 /* sheet label above the top-left corner, matching About's "// A-01" */
 #contact::after {
-    content: "// C-01";
+    content: "// A-02";
     position: absolute;
     top: -26px;
     left: 18px;
@@ -2490,6 +2492,46 @@ body {
     /* was 110px to clear the fixed nav, which is now commented out */
 }
 
+/* Hero sheet: wraps the intro + steps in a drawing-sheet frame
+   (corner crop marks + "// H-01" label, shared with About's rules above).
+   It now holds the side-by-side layout; .hero just centers it. */
+.hero-sheet {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: clamp(28px, 3vw, 48px);
+    padding: 52px 56px 64px;
+}
+
+.hero-sheet::before {
+    inset: 0;
+    /* marks sit on the sheet's own corners */
+}
+
+.hero-sheet::after {
+    content: "// A-01";
+    top: 8px;
+}
+
+/* dimension line along the bottom of the sheet (same look as About's),
+   sitting in the bottom padding so it doesn't shift the intro or steps */
+.hero-sheet .blueprint-dim {
+    position: absolute;
+    left: 56px;
+    right: 56px;
+    bottom: 12px;
+    max-width: none;
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .hero-sheet .blueprint-dim {
+        left: 22px;
+        right: 22px;
+        bottom: 8px;
+    }
+}
+
 /* Smaller, calmer type for the split layout */
 .hero .hero-eyebrow {
     font-size: clamp(0.95rem, 1.6vw, 1.3rem);
@@ -2647,6 +2689,13 @@ body {
         padding-right: 20px;
     }
 
+    .hero-sheet {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 40px;
+        padding: 44px 22px 52px;
+    }
+
     .hero-intro {
         width: 100%;
         max-width: 560px;
@@ -2668,7 +2717,7 @@ body {
 
 /* Phones: a touch tighter so the boxes feel like the desktop ones */
 @media (max-width: 600px) {
-    .hero {
+    .hero-sheet {
         gap: 32px;
     }
 

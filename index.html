@@ -55,75 +55,81 @@
     <!-- ===== Blueprint zone: one drafting-sheet grid behind the hero + About =====
          Previous version is saved in ../backups/2026-12-30-before-blueprint/ -->
     <div class="blueprint-zone">
-    <div class="blueprint-bg" aria-hidden="true">
-        <span class="blueprint-scan"></span>
-        <!-- compass: dashed outer ring (slowly turns), inner circle, center-line crosshair, tick marks -->
-        <svg class="blueprint-mark blueprint-mark--compass" viewBox="0 0 200 200">
-            <g class="blueprint-ring">
-                <circle cx="100" cy="100" r="92" stroke-dasharray="6 5" />
-                <path d="M100 2v10M100 188v10M2 100h10M188 100h10" />
-            </g>
-            <circle cx="100" cy="100" r="58" />
-            <path d="M100 30v140M30 100h140" stroke-dasharray="14 4 2 4" />
-            <circle cx="100" cy="100" r="3" />
-        </svg>
-        <!-- arc: quarter arc with radius line and end ticks -->
-        <svg class="blueprint-mark blueprint-mark--arc" viewBox="0 0 200 200">
-            <path d="M20 180A160 160 0 0 1 180 20" stroke-dasharray="6 5" />
-            <path d="M20 180L180 20" />
-            <path d="M20 180h160M20 20v160" stroke-dasharray="2 6" />
-            <path d="M14 180h12M180 14v12" />
-            <circle cx="20" cy="180" r="3" />
-        </svg>
-    </div>
+        <div class="blueprint-bg" aria-hidden="true">
+            <span class="blueprint-scan"></span>
+            <!-- compass: dashed outer ring (slowly turns), inner circle, center-line crosshair, tick marks -->
+            <svg class="blueprint-mark blueprint-mark--compass" viewBox="0 0 200 200">
+                <g class="blueprint-ring">
+                    <circle cx="100" cy="100" r="92" stroke-dasharray="6 5" />
+                    <path d="M100 2v10M100 188v10M2 100h10M188 100h10" />
+                </g>
+                <circle cx="100" cy="100" r="58" />
+                <path d="M100 30v140M30 100h140" stroke-dasharray="14 4 2 4" />
+                <circle cx="100" cy="100" r="3" />
+            </svg>
+            <!-- arc: quarter arc with radius line and end ticks -->
+            <svg class="blueprint-mark blueprint-mark--arc" viewBox="0 0 200 200">
+                <path d="M20 180A160 160 0 0 1 180 20" stroke-dasharray="6 5" />
+                <path d="M20 180L180 20" />
+                <path d="M20 180h160M20 20v160" stroke-dasharray="2 6" />
+                <path d="M14 180h12M180 14v12" />
+                <circle cx="20" cy="180" r="3" />
+            </svg>
+        </div>
 
-    <!-- Hero Section -->
-    <div class="hero">
-        <!-- Decorative background: faint grid + drifting glow orbs -->
-        <!-- <div class="hero-bg" aria-hidden="true">
+        <!-- Hero Section -->
+        <div class="hero">
+            <!-- Decorative background: faint grid + drifting glow orbs -->
+            <!-- <div class="hero-bg" aria-hidden="true">
             <span class="hero-orb hero-orb--1"></span>
             <span class="hero-orb hero-orb--2"></span>
             <span class="hero-orb hero-orb--3"></span>
         </div> -->
 
-        <!-- ===== Split hero: who I am (left) + numbered path 01–05 (right) =====
+            <!-- ===== Split hero: who I am (left) + numbered path 01–05 (right) =====
              Previous centered hero with the 01/02/03 bracket is saved in ../backups/2026-12-30-before-hero-split/ -->
-        <div class="hero-intro">
-            <p class="hero-eyebrow">// Hello, I'm</p>
-            <h1 class="hero-name">Kerry McKenzie</h1>
-            <p class="hero-role">Solutions Consultant, Fintech Software<span class="hero-cursor"
-                    aria-hidden="true"></span>
-            </p>
+            <!-- .hero-sheet: drawing-sheet frame (corner crop marks + "// H-01" label), like the About section -->
+            <div class="hero-sheet">
+            <div class="hero-intro">
+                <p class="hero-eyebrow">// Hello, I'm</p>
+                <h1 class="hero-name">Kerry McKenzie</h1>
+                <p class="hero-role">Solutions Consultant, Fintech Software<span class="hero-cursor"
+                        aria-hidden="true"></span>
+                </p>
 
-            <p class="hero-statement">I align technical solutions to <span class="hero-highlight">strategic business
-                    value.</span></p>
-        </div>
+                <p class="hero-statement">I align technical solutions to <span class="hero-highlight">strategic business
+                        value.</span></p>
+            </div>
 
-        <nav class="hero-steps" aria-label="Site sections">
-            <a href="#about" class="hero-step hero-step--primary">
-                <span class="hero-step-num">01</span>
-                <span class="hero-step-label">My Background</span>
-            </a>
-            <a href="#value-cases" class="hero-step hero-step--secondary">
-                <span class="hero-step-num">02</span>
-                <span class="hero-step-label">Business Impact</span>
-            </a>
-            <a href="projects.html" class="hero-step hero-step--tertiary">
-                <span class="hero-step-num">03</span>
-                <span class="hero-step-label">Projects in Action</span>
-            </a>
-            <a href="Kerry%20McKenzie%20Resume%202027.pdf" target="_blank" class="hero-step hero-step--tertiary">
-                <span class="hero-step-num">04</span>
-                <span class="hero-step-label">View Resume</span>
-            </a>
-            <a href="#contact" class="hero-step hero-step--tertiary">
-                <span class="hero-step-num">05</span>
-                <span class="hero-step-label">Contact Me</span>
-            </a>
-        </nav>
-        <!-- ===== END Split hero ===== -->
+            <nav class="hero-steps" aria-label="Site sections">
+                <a href="#about" class="hero-step hero-step--primary">
+                    <span class="hero-step-num">01</span>
+                    <span class="hero-step-label">My Background</span>
+                </a>
+                <a href="#value-cases" class="hero-step hero-step--secondary">
+                    <span class="hero-step-num">02</span>
+                    <span class="hero-step-label">Business Impact</span>
+                </a>
+                <a href="projects.html" class="hero-step hero-step--tertiary">
+                    <span class="hero-step-num">03</span>
+                    <span class="hero-step-label">Projects in Action</span>
+                </a>
+                <a href="Kerry%20McKenzie%20Resume%202027.pdf" target="_blank" class="hero-step hero-step--tertiary">
+                    <span class="hero-step-num">04</span>
+                    <span class="hero-step-label">View Resume</span>
+                </a>
+                <a href="#contact" class="hero-step hero-step--tertiary">
+                    <span class="hero-step-num">05</span>
+                    <span class="hero-step-label">Contact Me</span>
+                </a>
+            </nav>
 
-        <!-- ===== ORIGINAL (kept for easy revert) =====
+            <!-- blueprint dimension line along the bottom of the hero sheet -->
+            <div class="blueprint-dim" aria-hidden="true"><span>// 900</span></div>
+            </div>
+            <!-- ===== END Split hero ===== -->
+
+            <!-- ===== ORIGINAL (kept for easy revert) =====
         <div class="hero-cta-row">
             <a href="#about" class="hero-cta">About My Background</a>
         </div>
@@ -133,94 +139,98 @@
         </div>
         ===== END ORIGINAL ===== -->
 
-        <!-- <a href="#about" class="hero-scroll" aria-label="Scroll to About section"></a> -->
-    </div>
-
-    <!-- About Section -->
-    <section id="about">
-        <h2>Strategic Consulting Approach</h2>
-
-        <!-- Each .about-item fades in one after another when the section scrolls into view (see script at bottom) -->
-        <div class="about-list">
-
-            <!-- 1. Team / partnership -->
-            <div class="about-item">
-                <span class="about-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                        <circle cx="9" cy="7" r="4" />
-                        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                    </svg>
-                </span>
-                <p> In the sales cycle, I'm the technical bridge between a customer's business needs and the software
-                    capabilities, from discovery through proof of concept. I take a business-value approach to
-                    demonstrate how our solution
-                    integrates with business software and financial systems of record.</p>
-
-
-            </div>
-
-            <!-- 2. Payments experience -->
-            <div class="about-item">
-                <span class="about-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                        <rect x="2" y="5" width="20" height="14" rx="2" />
-                        <path d="M2 10h20" />
-                        <path d="M6 15h4" />
-                    </svg>
-                </span>
-                <p>Over the past eight years, I've driven customer value across the payments and fintech spend
-                    management
-                    ecosystem. Examples are: Travel &amp; Expense, eInvoice, B2B/Corporate Card
-                    programs and Integrated Embedded Payments at
-                    <span class="company-logos">
-                        <a href="https://www.coupa.com" target="_blank">Coupa</a>,
-                        <a href="https://www.emburse.com" target="_blank">Emburse</a> and
-                        <a href="https://www.elavon.com" target="_blank">Elavon</a>.
-                    </span>
-                </p>
-            </div>
-
-            <!-- 3. Day-to-day solutions & integration (gear spins slowly) -->
-            <div class="about-item">
-                <span class="about-icon about-icon--gear" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                        <circle cx="12" cy="12" r="3" />
-                        <path
-                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
-                    </svg>
-                </span>
-                <div>
-                    <p>Day to day, I am solving customer challenges within the embedded payments ecosystem, building
-                        Proof of Concepts, delivering customized functional software demos, and articulating solution
-                        architecture.</p>
-                    <p>I translate integration strategy (flat-file via sFTP or connectivity via REST APIs) into seamless
-                        interoperability with clients' financial systems (ERP).</p>
-                </div>
-            </div>
-
-
-            <!-- 4. "Across the bridge" (bridge draws itself in) -->
-            <div class="about-item">
-                <span class="about-icon about-icon--bridge" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                        <path pathLength="1" d="M2 8h20" />
-                        <path pathLength="1" d="M2 17h3a7 7 0 0 1 14 0h3" />
-                        <path pathLength="1" d="M5 8v9M19 8v9M9 8v2.7M15 8v2.7M12 8v2" />
-                    </svg>
-                </span>
-                <p>My strength is getting prospects across the bridge, connecting technical capability to the financial
-                    metrics executives care about, and code-switching fluently between finance and IT audiences in the
-                    same room. That means building demos that allow clients to envision the full potential of the
-                    solution.</p>
-            </div>
-
+            <!-- <a href="#about" class="hero-scroll" aria-label="Scroll to About section"></a> -->
         </div>
 
-        <!-- blueprint dimension line -->
-        <div class="blueprint-dim" aria-hidden="true"><span>// 900</span></div>
-    </section>
+        <!-- About Section -->
+        <section id="about">
+            <h2>Strategic Consulting Approach</h2>
+
+            <!-- Each .about-item fades in one after another when the section scrolls into view (see script at bottom) -->
+            <div class="about-list">
+
+                <!-- 1. Team / partnership -->
+                <div class="about-item">
+                    <span class="about-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                    </span>
+                    <p> In the sales cycle, I'm the technical bridge between a customer's business needs and the
+                        software capabilities. From discovery through proof of concept, I take a business-value approach to
+                        demonstrate how our solution solves core challenges and integrates with a client's existing
+                        business software and financial systems of record.</p>
+
+
+                </div>
+
+                <!-- 2. Payments experience -->
+                <div class="about-item">
+                    <span class="about-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="2" y="5" width="20" height="14" rx="2" />
+                            <path d="M2 10h20" />
+                            <path d="M6 15h4" />
+                        </svg>
+                    </span>
+                    <p>Over the past eight years, I've driven customer value across the fintech payments and spend
+                        management
+                        ecosystem. Examples are: Travel &amp; Expense, eInvoice, B2B/Corporate Card
+                        programs and Integrated Embedded Payments at
+                        <span class="company-logos">
+                            <a href="https://www.coupa.com" target="_blank">Coupa</a>,
+                            <a href="https://www.emburse.com" target="_blank">Emburse</a> and
+                            <a href="https://www.elavon.com" target="_blank">Elavon</a>.
+                        </span>
+                    </p>
+                </div>
+
+                <!-- 3. Day-to-day solutions & integration (gear spins slowly) -->
+                <div class="about-item">
+                    <span class="about-icon about-icon--gear" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="3" />
+                            <path
+                                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                        </svg>
+                    </span>
+                    <div>
+                        <p>Day to day, I am solving customer challenges within the embedded payments ecosystem, building
+                            Proof of Concepts, delivering customized functional software demos, and articulating
+                            solution
+                            architecture.</p>
+                        <p>I translate integration strategy (flat-file via sFTP or connectivity via REST APIs) into
+                            seamless
+                            interoperability with clients' financial systems (ERP).</p>
+                    </div>
+                </div>
+
+
+                <!-- 4. "Across the bridge" (bridge draws itself in) -->
+                <div class="about-item">
+                    <span class="about-icon about-icon--bridge" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path pathLength="1" d="M2 8h20" />
+                            <path pathLength="1" d="M2 17h3a7 7 0 0 1 14 0h3" />
+                            <path pathLength="1" d="M5 8v9M19 8v9M9 8v2.7M15 8v2.7M12 8v2" />
+                        </svg>
+                    </span>
+                    <p>My strength is getting prospects across the bridge, connecting technical capability to the
+                        financial
+                        metrics executives care about, and code-switching fluently between finance and IT audiences in
+                        the
+                        same room. That means building demos that allow clients to envision the full potential of the
+                        solution.</p>
+                </div>
+
+            </div>
+
+            <!-- blueprint dimension line -->
+            <div class="blueprint-dim" aria-hidden="true"><span>// 960</span></div>
+        </section>
     </div>
     <!-- ===== END Blueprint zone ===== -->
 
@@ -232,384 +242,440 @@
         <!-- Scrolling "growing card" gallery: hover (desktop) or Read More (touch/keyboard) widens a card.
              Previous 2-column grid is saved in ../backups/2026-12-30-before-value-gallery/ -->
         <div class="value-cases-gallery">
-        <button type="button" class="gallery-nav gallery-nav--prev" aria-label="Previous case">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
-        </button>
-        <button type="button" class="gallery-nav gallery-nav--next" aria-label="Next case">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-        </button>
-        <div class="value-cases-track" tabindex="0" role="region" aria-label="Value case gallery">
-            <!-- Card 1 -->
-            <article class="value-cases-card">
-                <h3>Emburse | CPG Food Manufacturer Automates Accounts Payables</h3>
-                <div class="value-case-solutions">
-                    <span class="solutions-label">Solutions:</span>
-                    <span class="tag">AP Invoice</span>
-                    <span class="tag">Virtual Card</span>
-                    <span class="tag">REST API</span>
-                </div>
-
-                <div class="value-case-panel">
-                    <div class="value-case-logo">
-                        <img src="images/emburse-logo.png" alt="Emburse logo" loading="lazy">
+            <button type="button" class="gallery-nav gallery-nav--prev" aria-label="Previous case">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M15 6l-6 6 6 6" />
+                </svg>
+            </button>
+            <button type="button" class="gallery-nav gallery-nav--next" aria-label="Next case">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 6l6 6-6 6" />
+                </svg>
+            </button>
+            <div class="value-cases-track" tabindex="0" role="region" aria-label="Value case gallery">
+                <!-- Card 1 -->
+                <article class="value-cases-card">
+                    <h3>Emburse | CPG Food Manufacturer Automates Accounts Payables</h3>
+                    <div class="value-case-solutions">
+                        <span class="solutions-label">Solutions:</span>
+                        <span class="tag">AP Invoice</span>
+                        <span class="tag">Virtual Card</span>
+                        <span class="tag">REST API</span>
                     </div>
-                    <button type="button" class="read-more-btn" aria-expanded="false" aria-controls="value-case-1">
-                        <span class="read-more-label">Read More</span> <span class="read-more-arrow"
-                            aria-hidden="true"><svg viewBox="0 0 24 24">
-                                <path d="M9 6l6 6-6 6" />
-                            </svg></span>
-                    </button>
-                </div>
 
-                <div class="value-case-details" id="value-case-1">
-                    <div class="value-case-details-inner">
-                        <p>This growing Consumer Packaged Goods (CPG) Manufacturer operates in the U.S. and Canada and
-                            was struggling with a manual Accounts Payable process, fragmented card spend, and limited
-                            ERP integration. We designed an end-to-end AP automation solution that integrated with their
-                            ERP via APIs, enforced 2- and 3-way Purchase Order (PO) matching, and supported both U.S.
-                            and Canadian tax compliance.</p>
-
-                        <p>Additionally, the company was in growth and acquisition mode acquiring CPG businesses that
-                            had differing financial (ERP) solutions. We were able to align the various financial
-                            systems, on a single workflow and architecture, across multiple charts of accounts easing
-                            the time and complexity of the account team and reducing monthly closing time. The solution
-                            was designed with scalability in mind to integrate with multiple systems seamlessly along
-                            with their existing ERP system, ensuring data consistency and reducing the risk of
-                            errors.</p>
-
-                        <p>We aligned corporate and virtual p-cards directly into the AP workflow so approved suppliers
-                            are paid faster while maintaining controls. As a result, they reduced manual processing by
-                            over 80%, shortened close to two days, and gave the CFO visibility into cash flow and
-                            spend.</p>
+                    <div class="value-case-panel">
+                        <div class="value-case-logo">
+                            <img src="images/emburse-logo.png" alt="Emburse logo" loading="lazy">
+                        </div>
+                        <button type="button" class="read-more-btn" aria-expanded="false" aria-controls="value-case-1">
+                            <span class="read-more-label">Read More</span> <span class="read-more-arrow"
+                                aria-hidden="true"><svg viewBox="0 0 24 24">
+                                    <path d="M9 6l6 6-6 6" />
+                                </svg></span>
+                        </button>
                     </div>
-                </div>
-            </article>
 
-            <!-- Card 2 -->
-            <article class="value-cases-card">
-                <h3>Emburse | SaaS Company Adopts an Expense and Reimbursement Solution</h3>
-                <div class="value-case-solutions">
-                    <span class="solutions-label">Solutions:</span>
-                    <span class="tag">Travel &amp; Expense</span>
-                    <span class="tag">Card</span>
-                    <span class="tag">Partner Integration</span>
-                </div>
+                    <div class="value-case-details" id="value-case-1">
+                        <div class="value-case-details-inner">
+                            <p>This growing Consumer Packaged Goods (CPG) Manufacturer operates in the U.S. and Canada
+                                and
+                                was struggling with a manual Accounts Payable process, fragmented card spend, and
+                                limited
+                                ERP integration. We designed an end-to-end AP automation solution that integrated with
+                                their
+                                ERP via APIs, enforced 2- and 3-way Purchase Order (PO) matching, and supported both
+                                U.S.
+                                and Canadian tax compliance.</p>
 
-                <div class="value-case-panel">
-                    <div class="value-case-logo">
-                        <img src="images/emburse-logo.png" alt="Emburse logo" loading="lazy">
+                            <p>Additionally, the company was in growth and acquisition mode acquiring CPG businesses
+                                that
+                                had differing financial (ERP) solutions. We were able to align the various financial
+                                systems, on a single workflow and architecture, across multiple charts of accounts
+                                easing
+                                the time and complexity of the account team and reducing monthly closing time. The
+                                solution
+                                was designed with scalability in mind to integrate with multiple systems seamlessly
+                                along
+                                with their existing ERP system, ensuring data consistency and reducing the risk of
+                                errors.</p>
+
+                            <p>We aligned corporate and virtual p-cards directly into the AP workflow so approved
+                                suppliers
+                                are paid faster while maintaining controls. As a result, they reduced manual processing
+                                by
+                                over 80%, shortened close to two days, and gave the CFO visibility into cash flow and
+                                spend.</p>
+                        </div>
                     </div>
-                    <button type="button" class="read-more-btn" aria-expanded="false" aria-controls="value-case-2">
-                        <span class="read-more-label">Read More</span> <span class="read-more-arrow"
-                            aria-hidden="true"><svg viewBox="0 0 24 24">
-                                <path d="M9 6l6 6-6 6" />
-                            </svg></span>
-                    </button>
-                </div>
+                </article>
 
-                <div class="value-case-details" id="value-case-2">
-                    <div class="value-case-details-inner">
-                        <p>A global Software company, with employees across 18+ countries, had a manual expense and
-                            reimubursement process. They were scaling quickly and needed to adopt an electronic expense
-                            and reimbursement solution. We provided a solution to include multi-currency support using
-                            a partner integration called Wise.</p>
-
-                        <p>We customized a demo and Proof of Concept (PoC) that demonstrated the solution's
-                            capabilities, streamlining their expense and reimbursement process. Our integration was
-                            managed with a flexible REST API integration to their existing ERP reducing the risk of
-                            errors.</p>
-
-                        <p>They were able to go live on schedule, support the majority of employees immediately. When
-                            the new currencies came online, they were easily folded into the existing flow, turning what
-                            could have been a blocker into a scalable, long-term global reimbursement strategy.</p>
-
-                        <p>As a result, with implemenation of Emburse Travel & Expense, including reimbursement
-                            processes, the company was able to streamline their manual expense management saving the
-                            company over 48% by enforcing expense policies. They improved overall workflow efficiency
-                            by redirecting headcount to more stratgic initiatives.</p>
+                <!-- Card 2 -->
+                <article class="value-cases-card">
+                    <h3>Emburse | SaaS Company Adopts an Expense and Reimbursement Solution</h3>
+                    <div class="value-case-solutions">
+                        <span class="solutions-label">Solutions:</span>
+                        <span class="tag">Travel &amp; Expense</span>
+                        <span class="tag">Card</span>
+                        <span class="tag">Partner Integration</span>
                     </div>
-                </div>
-            </article>
 
-            <!-- Card 3 -->
-            <article class="value-cases-card">
-                <h3>Coupa | HVAC Manufacturer Steamlines Their Accounts Payables Solutions</h3>
-                <div class="value-case-solutions">
-                    <span class="solutions-label">Solutions:</span>
-                    <span class="tag">Procure-to-Pay</span>
-                    <span class="tag">Supplier Catalog</span>
-                    <span class="tag">REST API</span>
-                </div>
-
-                <div class="value-case-panel">
-                    <div class="value-case-logo value-case-logo--coupa">
-                        <img src="images/coupa-logo.png" alt="Coupa logo" loading="lazy">
+                    <div class="value-case-panel">
+                        <div class="value-case-logo">
+                            <img src="images/emburse-logo.png" alt="Emburse logo" loading="lazy">
+                        </div>
+                        <button type="button" class="read-more-btn" aria-expanded="false" aria-controls="value-case-2">
+                            <span class="read-more-label">Read More</span> <span class="read-more-arrow"
+                                aria-hidden="true"><svg viewBox="0 0 24 24">
+                                    <path d="M9 6l6 6-6 6" />
+                                </svg></span>
+                        </button>
                     </div>
-                    <button type="button" class="read-more-btn" aria-expanded="false" aria-controls="value-case-3">
-                        <span class="read-more-label">Read More</span> <span class="read-more-arrow"
-                            aria-hidden="true"><svg viewBox="0 0 24 24">
-                                <path d="M9 6l6 6-6 6" />
-                            </svg></span>
-                    </button>
-                </div>
 
-                <div class="value-case-details" id="value-case-3">
-                    <div class="value-case-details-inner">
-                        <p>A major HVAC manufacturer was standing up procurement with suppliers and needed to sync
-                            thousands of SKUs into Coupa while keeping the catalog accurate. Finance wanted spend
-                            visibility and compliance; IT wanted a sustainable integration across legacy systems.</p>
+                    <div class="value-case-details" id="value-case-2">
+                        <div class="value-case-details-inner">
+                            <p>A global Software company, with employees across 18+ countries, had a manual expense and
+                                reimubursement process. They were scaling quickly and needed to adopt an electronic
+                                expense
+                                and reimbursement solution. We provided a solution to include multi-currency support
+                                using
+                                a partner integration called Wise.</p>
 
-                        <p>We designed a three-phase integration: first, a bulk catalog load using Coupa’s SOAP/cXML
-                            interface with schema validation; second, ongoing add/update/remove (POST/PATCH/DELETE)
-                            operations through REST API/JSON for lightweight transactions; and third, webhooks to
-                            trigger updates when suppliers changed pricing, availability, or item status, eliminating
-                            nightly batch jobs.</p>
+                            <p>We customized a demo and Proof of Concept (PoC) that demonstrated the solution's
+                                capabilities, streamlining their expense and reimbursement process. Our integration was
+                                managed with a flexible REST API integration to their existing ERP reducing the risk of
+                                errors.</p>
 
-                        <p>For the CFO, I positioned the architecture around reducing maverick spend, maintaining
-                            negotiated pricing, and shortening requisition-to-PO cycles. For IT, I focused on using the
-                            right integration pattern for each workload; SOAP for the initial load, REST API for ongoing
-                            transactions, and webhooks instead of polling.</p>
+                            <p>They were able to go live on schedule, support the majority of employees immediately.
+                                When
+                                the new currencies came online, they were easily folded into the existing flow, turning
+                                what
+                                could have been a blocker into a scalable, long-term global reimbursement strategy.</p>
 
-                        <p>The team gained alignment between Finance and IT around a scalable integration strategy that
-                            improved catalog accuracy while reducing infrastructure overhead.</p>
+                            <p>As a result, with implemenation of Emburse Travel & Expense, including reimbursement
+                                processes, the company was able to streamline their manual expense management saving the
+                                company over 48% by enforcing expense policies. They improved overall workflow
+                                efficiency
+                                by redirecting headcount to more stratgic initiatives.</p>
+                        </div>
                     </div>
-                </div>
-            </article>
+                </article>
 
-
-            <!-- Card 4 -->
-            <article class="value-cases-card">
-                <h3>Coupa | Electric Components Manufacturer Adopts Procure-to-Pay Solution</h3>
-                <div class="value-case-solutions">
-                    <span class="solutions-label">Solutions:</span>
-                    <span class="tag">Procure-to-Pay</span>
-                    <span class="tag">Invoice</span>
-                    <span class="tag">API Orchestration</span>
-                </div>
-
-                <div class="value-case-panel">
-                    <div class="value-case-logo value-case-logo--coupa">
-                        <img src="images/coupa-logo.png" alt="Coupa logo" loading="lazy">
+                <!-- Card 3 -->
+                <article class="value-cases-card">
+                    <h3>Coupa | HVAC Manufacturer Steamlines Their Accounts Payables Solutions</h3>
+                    <div class="value-case-solutions">
+                        <span class="solutions-label">Solutions:</span>
+                        <span class="tag">Procure-to-Pay</span>
+                        <span class="tag">Supplier Catalog</span>
+                        <span class="tag">REST API</span>
                     </div>
-                    <button type="button" class="read-more-btn" aria-expanded="false" aria-controls="value-case-4">
-                        <span class="read-more-label">Read More</span> <span class="read-more-arrow"
-                            aria-hidden="true"><svg viewBox="0 0 24 24">
-                                <path d="M9 6l6 6-6 6" />
-                            </svg></span>
-                    </button>
-                </div>
 
-                <div class="value-case-details" id="value-case-4">
-                    <div class="value-case-details-inner">
-                        <p>An enterprise-level electrical components manufacturer plans to adopt a Procure-to-Pay and
-                            Invoicing solution. During discovery, we uncovered a broader need to connect multiple
-                            sytems,
-                            including SAP Ariba, their HCM, ERP, and eCommerce platform. They also wanted to incorporate
-                            B2B Purchase Card payments directly into the invoice-to-payment cycle. Coupa had the full
-                            P2P functionality they needed.</p>
-
-                        <p>To meet their multi-faceted interoperability to varying solutions, we recommended Coupa P2P,
-                            a partner integration for supplier payments, and Boomi as the middleware integration layer
-                            for API orchestration. We envisioned API orchestration connecting supplier data, purchase
-                            orders, Invoices, approvals, and Purchase Card transactions across systems, using reusable
-                            integration flows and extensible APIs rather than brittle point-to-point connections.</p>
-
-                        <p>The prospect appreciated our transparency and ecosystem-first approach. We helped identify a
-                            scalable architecture that could reduce manual processing and review by over 88%, improve
-                            invoice-to-payment visibility by 100%, and streamline a near-real-time reconciliation
-                            process. Most importantly, we earned trust by recommending the right technology set.</p>
-
-                        <p>The team gained alignment between Finance and IT around a scalable integration strategy that
-                            improved reconciliation accuracy while reducing infrastructure overhead.</p>
+                    <div class="value-case-panel">
+                        <div class="value-case-logo value-case-logo--coupa">
+                            <img src="images/coupa-logo.png" alt="Coupa logo" loading="lazy">
+                        </div>
+                        <button type="button" class="read-more-btn" aria-expanded="false" aria-controls="value-case-3">
+                            <span class="read-more-label">Read More</span> <span class="read-more-arrow"
+                                aria-hidden="true"><svg viewBox="0 0 24 24">
+                                    <path d="M9 6l6 6-6 6" />
+                                </svg></span>
+                        </button>
                     </div>
-                </div>
-            </article>
 
-            <!-- Card 5 -->
-            <article class="value-cases-card">
-                <h3>Emburse | Global Payments & Reimbursements Launch</h3>
-                <div class="value-case-solutions">
-                    <span class="solutions-label">Solutions:</span>
-                    <span class="tag">Sales Enablement</span>
-                    <span class="tag">Reimbursements</span>
-                    <span class="tag">Web App</span>
-                </div>
+                    <div class="value-case-details" id="value-case-3">
+                        <div class="value-case-details-inner">
+                            <p>A major HVAC manufacturer was standing up procurement with suppliers and needed to sync
+                                thousands of SKUs into Coupa while keeping the catalog accurate. Finance wanted spend
+                                visibility and compliance; IT wanted a sustainable integration across legacy systems.
+                            </p>
 
-                <div class="value-case-panel">
-                    <div class="value-case-logo">
-                        <img src="images/emburse-logo.png" alt="Emburse logo" loading="lazy">
+                            <p>We designed a three-phase integration: first, a bulk catalog load using Coupa’s SOAP/cXML
+                                interface with schema validation; second, ongoing add/update/remove (POST/PATCH/DELETE)
+                                operations through REST API/JSON for lightweight transactions; and third, webhooks to
+                                trigger updates when suppliers changed pricing, availability, or item status,
+                                eliminating
+                                nightly batch jobs.</p>
+
+                            <p>For the CFO, I positioned the architecture around reducing maverick spend, maintaining
+                                negotiated pricing, and shortening requisition-to-PO cycles. For IT, I focused on using
+                                the
+                                right integration pattern for each workload; SOAP for the initial load, REST API for
+                                ongoing
+                                transactions, and webhooks instead of polling.</p>
+
+                            <p>The team gained alignment between Finance and IT around a scalable integration strategy
+                                that
+                                improved catalog accuracy while reducing infrastructure overhead.</p>
+                        </div>
                     </div>
-                    <button type="button" class="read-more-btn" aria-expanded="false" aria-controls="value-case-5">
-                        <span class="read-more-label">Read More</span> <span class="read-more-arrow"
-                            aria-hidden="true"><svg viewBox="0 0 24 24">
-                                <path d="M9 6l6 6-6 6" />
-                            </svg></span>
-                    </button>
-                </div>
+                </article>
 
-                <div class="value-case-details" id="value-case-5">
-                    <div class="value-case-details-inner">
-                        <p>Emburse brought me on as a payments and reimbursements SME to help launch a new global
-                            offering in partnership with Wise. Our sales teams were accustomed to a simple, $0.50
-                            flat-fee model in North America, so selling cross-border reimbursements with multiple
-                            currencies and new pricing structures was a significant change.</p>
 
-                        <p>I spearheaded the Solutions SME role, partnering with Product and Marketing to develop
-                            go-to-market decks, brochures, and positioning. I also collaborated with Sales Enablement to
-                            train the sales organization and built a pricing tool that simplified currency selection and
-                            Salesforce CPQ configuration, reducing friction in quoting and proposal development.</p>
-
-                        <p>The launch improved sales confidence, streamlined the quoting process, and helped drive an
-                            estimated 240% + increase in sales of the global payments and reimbursements module. We
-                            also standardized the sales approach and made it easier for reps to price, configure, and
-                            position the solution accurately turning a complex new offering into a more scalable
-                            revenue opportunity.</p>
+                <!-- Card 4 -->
+                <article class="value-cases-card">
+                    <h3>Coupa | Electric Components Manufacturer Adopts Procure-to-Pay Solution</h3>
+                    <div class="value-case-solutions">
+                        <span class="solutions-label">Solutions:</span>
+                        <span class="tag">Procure-to-Pay</span>
+                        <span class="tag">Invoice</span>
+                        <span class="tag">API Orchestration</span>
                     </div>
-                </div>
-            </article>
 
-
-            <!-- Card 5.2 -->
-            <article class="value-cases-card">
-                <h3>Emburse | Professional Services, Enterprise Expense Management</h3>
-                <div class="value-case-solutions">
-                    <span class="solutions-label">Solutions:</span>
-                    <span class="tag">Expense Management</span>
-                    <span class="tag">Reimbursements</span>
-                    <span class="tag">Corporate Cards</span>
-                </div>
-
-                <div class="value-case-panel">
-                    <div class="value-case-logo">
-                        <img src="images/emburse-logo.png" alt="Emburse logo" loading="lazy">
+                    <div class="value-case-panel">
+                        <div class="value-case-logo value-case-logo--coupa">
+                            <img src="images/coupa-logo.png" alt="Coupa logo" loading="lazy">
+                        </div>
+                        <button type="button" class="read-more-btn" aria-expanded="false" aria-controls="value-case-4">
+                            <span class="read-more-label">Read More</span> <span class="read-more-arrow"
+                                aria-hidden="true"><svg viewBox="0 0 24 24">
+                                    <path d="M9 6l6 6-6 6" />
+                                </svg></span>
+                        </button>
                     </div>
-                    <button type="button" class="read-more-btn" aria-expanded="false" aria-controls="value-case-6">
-                        <span class="read-more-label">Read More</span> <span class="read-more-arrow"
-                            aria-hidden="true"><svg viewBox="0 0 24 24">
-                                <path d="M9 6l6 6-6 6" />
-                            </svg></span>
-                    </button>
-                </div>
 
-                <div class="value-case-details" id="value-case-6">
-                    <div class="value-case-details-inner">
-                        <p>I worked with a large law firm operating across 20+ offices in the US and Canada. They
-                            struggled with fragmented expense processes, cross-border employee reimbursements,
-                            inconsistent mileage tracking, and limited visibility into employee spending. Finance was
-                            spending days closing the books and had difficulty identifying out-of-policy and rogue
-                            expenses.</p>
+                    <div class="value-case-details" id="value-case-4">
+                        <div class="value-case-details-inner">
+                            <p>An enterprise-level electrical components manufacturer plans to adopt a Procure-to-Pay
+                                and
+                                Invoicing solution. During discovery, we uncovered a broader need to connect multiple
+                                sytems,
+                                including SAP Ariba, their HCM, ERP, and eCommerce platform. They also wanted to
+                                incorporate
+                                B2B Purchase Card payments directly into the invoice-to-payment cycle. Coupa had the
+                                full
+                                P2P functionality they needed.</p>
 
-                        <p>I solutioned a unified Emburse platform integrating expense management, our mileage tracking
-                            capabilities, and a cross-border reimbursement partner. We also introduced opportunities
-                            around corporate cards and spend analytics, consolidating multiple disconnected solutions
-                            into one ecosystem. I demonstrated how automated mileage capture, policy enforcement, and
-                            centralized expense reporting could reduce manual work and improve compliance.</p>
+                            <p>To meet their multi-faceted interoperability to varying solutions, we recommended Coupa
+                                P2P,
+                                a partner integration for supplier payments, and Boomi as the middleware integration
+                                layer
+                                for API orchestration. We envisioned API orchestration connecting supplier data,
+                                purchase
+                                orders, Invoices, approvals, and Purchase Card transactions across systems, using
+                                reusable
+                                integration flows and extensible APIs rather than brittle point-to-point connections.
+                            </p>
 
-                        <p>The firm streamlined expense processing, reduced manual administrative effort by an estimated
-                            45%, and improved visibility into out-of-policy spending, targeting a 22-25% reduction in
-                            non-compliant expense submissions. Mileage tracking became more consistent, reimbursements
-                            were simplified across both countries, and finance moved from taking several days to closing
-                            the books in hours.</p>
+                            <p>The prospect appreciated our transparency and ecosystem-first approach. We helped
+                                identify a
+                                scalable architecture that could reduce manual processing and review by over 88%,
+                                improve
+                                invoice-to-payment visibility by 100%, and streamline a near-real-time reconciliation
+                                process. Most importantly, we earned trust by recommending the right technology set.</p>
+
+                            <p>The team gained alignment between Finance and IT around a scalable integration strategy
+                                that
+                                improved reconciliation accuracy while reducing infrastructure overhead.</p>
+                        </div>
                     </div>
-                </div>
-            </article>
+                </article>
 
-
-            <!-- Card 6 -->
-            <article class="value-cases-card">
-                <h3>Elavon | Window Covering Retailer Integrates eCommerce Solutions</h3>
-                <div class="value-case-solutions">
-                    <span class="solutions-label">Solutions:</span>
-                    <span class="tag">eCommerce</span>
-                    <span class="tag">Checkout.js</span>
-                    <span class="tag">Software Development Kit (SDK)</span>
-                </div>
-
-                <div class="value-case-panel">
-                    <div class="value-case-logo value-case-logo--elavon">
-                        <img src="images/elavon-logo.png" alt="Elavon logo" loading="lazy">
+                <!-- Card 5 -->
+                <article class="value-cases-card">
+                    <h3>Emburse | Global Payments & Reimbursements Launch</h3>
+                    <div class="value-case-solutions">
+                        <span class="solutions-label">Solutions:</span>
+                        <span class="tag">Sales Enablement</span>
+                        <span class="tag">Reimbursements</span>
+                        <span class="tag">Web App</span>
                     </div>
-                    <button type="button" class="read-more-btn" aria-expanded="false" aria-controls="value-case-7">
-                        <span class="read-more-label">Read More</span> <span class="read-more-arrow"
-                            aria-hidden="true"><svg viewBox="0 0 24 24">
-                                <path d="M9 6l6 6-6 6" />
-                            </svg></span>
-                    </button>
-                </div>
 
-                <div class="value-case-details" id="value-case-7">
-                    <div class="value-case-details-inner">
-                        <p>A national Window Covering and Blinds online retailer, was implementing and
-                            migrating from
-                            BigCommerce to Magento 2, (Adobe Commerce). Operations, and IT were concerned about
-                            disrupting a known platform and security risks.</p>
-
-                        <p>I shifted the conversation from a risky migration to a low-code/no-code approach, using
-                            prebuilt payment flows, the Checkout.js solution, and our configurable
-                            Software-Development-Kit (SDK). We worked closely with IT and the business to minimize
-                            custom development while giving them flexibility to scale.</p>
-
-                        <p>The approach accelerated the migration, reduced integration complexity, and reduced friction
-                            in the payment experience that helped drive approximately 45% more sales through their
-                            website, while giving the teams confidence that they could evolve the integration without
-                            another major rebuild.</p>
+                    <div class="value-case-panel">
+                        <div class="value-case-logo">
+                            <img src="images/emburse-logo.png" alt="Emburse logo" loading="lazy">
+                        </div>
+                        <button type="button" class="read-more-btn" aria-expanded="false" aria-controls="value-case-5">
+                            <span class="read-more-label">Read More</span> <span class="read-more-arrow"
+                                aria-hidden="true"><svg viewBox="0 0 24 24">
+                                    <path d="M9 6l6 6-6 6" />
+                                </svg></span>
+                        </button>
                     </div>
-                </div>
-            </article>
 
-            <!-- Card 7 -->
-            <article class="value-cases-card">
-                <h3>Elavon | Shopping App Integrates Embedded Payments API & Omnichannel Integration</h3>
-                <div class="value-case-solutions">
-                    <span class="solutions-label">Solutions:</span>
-                    <span class="tag">eCommerce</span>
-                    <span class="tag">SDK</span>
-                    <span class="tag">REST API</span>
-                </div>
+                    <div class="value-case-details" id="value-case-5">
+                        <div class="value-case-details-inner">
+                            <p>Emburse brought me on as a payments and reimbursements SME to help launch a new global
+                                offering in partnership with Wise. Our sales teams were accustomed to a simple, $0.50
+                                flat-fee model in North America, so selling cross-border reimbursements with multiple
+                                currencies and new pricing structures was a significant change.</p>
 
-                <div class="value-case-panel">
-                    <div class="value-case-logo value-case-logo--elavon">
-                        <img src="images/elavon-logo.png" alt="Elavon logo" loading="lazy">
+                            <p>I spearheaded the Solutions SME role, partnering with Product and Marketing to develop
+                                go-to-market decks, brochures, and positioning. I also collaborated with Sales
+                                Enablement to
+                                train the sales organization and built a pricing tool that simplified currency selection
+                                and
+                                Salesforce CPQ configuration, reducing friction in quoting and proposal development.</p>
+
+                            <p>The launch improved sales confidence, streamlined the quoting process, and helped drive
+                                an
+                                estimated 240% + increase in sales of the global payments and reimbursements module. We
+                                also standardized the sales approach and made it easier for reps to price, configure,
+                                and
+                                position the solution accurately turning a complex new offering into a more scalable
+                                revenue opportunity.</p>
+                        </div>
                     </div>
-                    <button type="button" class="read-more-btn" aria-expanded="false" aria-controls="value-case-8">
-                        <span class="read-more-label">Read More</span> <span class="read-more-arrow"
-                            aria-hidden="true"><svg viewBox="0 0 24 24">
-                                <path d="M9 6l6 6-6 6" />
-                            </svg></span>
-                    </button>
-                </div>
+                </article>
 
-                <div class="value-case-details" id="value-case-8">
-                    <div class="value-case-details-inner">
-                        <p>A grocery shopping application was launching both a mobile and web-based
-                            shopping experience. They needed native payment gateway integration, Apple Pay and Google
-                            Pay
-                            acceptance, and a consistent checkout experience across channels. Their biggest concerns
-                            were PCI-DSS
-                            compliance, secure tokenization, and avoiding exposure of sensitive cardholder data.</p>
 
-                        <p>I designed an API-first payment approach using Elavon's gateway, payment rails, and embedded
-                            payments APIs. For the browser experience, we explored Lightbox.js for secure checkout and
-                            integrated the third-party CoreCommerce shopping cart. For mobile, we addressed native
-                            payment SDK connectivity and digital wallets, using tokenization to minimize PCI scope and
-                            protect cardholder data</p>
-
-                        <p>The solution delighted their c-suite and developers. It provided a consistent omnichannel
-                            payment
-                            experience, reduced exposure to
-                            sensitive payment data, and established a scalable architecture for future payment methods
-                            and integrations. It demonstrated how API-driven payments could connect the shopping cart,
-                            gateway, and mobile applications without relying on a traditional Content Management System.
-                        </p>
+                <!-- Card 5.2 -->
+                <article class="value-cases-card">
+                    <h3>Emburse | Professional Services, Enterprise Expense Management</h3>
+                    <div class="value-case-solutions">
+                        <span class="solutions-label">Solutions:</span>
+                        <span class="tag">Expense Management</span>
+                        <span class="tag">Reimbursements</span>
+                        <span class="tag">Corporate Cards</span>
                     </div>
-                </div>
-            </article>
 
-        </div>
-        <div class="gallery-status" aria-hidden="true">
-            <span class="gallery-count">// 01 / 08</span>
-            <span class="gallery-progress"><span class="gallery-progress-bar"></span></span>
-        </div>
+                    <div class="value-case-panel">
+                        <div class="value-case-logo">
+                            <img src="images/emburse-logo.png" alt="Emburse logo" loading="lazy">
+                        </div>
+                        <button type="button" class="read-more-btn" aria-expanded="false" aria-controls="value-case-6">
+                            <span class="read-more-label">Read More</span> <span class="read-more-arrow"
+                                aria-hidden="true"><svg viewBox="0 0 24 24">
+                                    <path d="M9 6l6 6-6 6" />
+                                </svg></span>
+                        </button>
+                    </div>
+
+                    <div class="value-case-details" id="value-case-6">
+                        <div class="value-case-details-inner">
+                            <p>I worked with a large law firm operating across 20+ offices in the US and Canada. They
+                                struggled with fragmented expense processes, cross-border employee reimbursements,
+                                inconsistent mileage tracking, and limited visibility into employee spending. Finance
+                                was
+                                spending days closing the books and had difficulty identifying out-of-policy and rogue
+                                expenses.</p>
+
+                            <p>I solutioned a unified Emburse platform integrating expense management, our mileage
+                                tracking
+                                capabilities, and a cross-border reimbursement partner. We also introduced opportunities
+                                around corporate cards and spend analytics, consolidating multiple disconnected
+                                solutions
+                                into one ecosystem. I demonstrated how automated mileage capture, policy enforcement,
+                                and
+                                centralized expense reporting could reduce manual work and improve compliance.</p>
+
+                            <p>The firm streamlined expense processing, reduced manual administrative effort by an
+                                estimated
+                                45%, and improved visibility into out-of-policy spending, targeting a 22-25% reduction
+                                in
+                                non-compliant expense submissions. Mileage tracking became more consistent,
+                                reimbursements
+                                were simplified across both countries, and finance moved from taking several days to
+                                closing
+                                the books in hours.</p>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- Card 6 -->
+                <article class="value-cases-card">
+                    <h3>Elavon | Window Covering Retailer Integrates eCommerce Solutions</h3>
+                    <div class="value-case-solutions">
+                        <span class="solutions-label">Solutions:</span>
+                        <span class="tag">eCommerce</span>
+                        <span class="tag">Checkout.js</span>
+                        <span class="tag">Software Development Kit (SDK)</span>
+                    </div>
+
+                    <div class="value-case-panel">
+                        <div class="value-case-logo value-case-logo--elavon">
+                            <img src="images/elavon-logo.png" alt="Elavon logo" loading="lazy">
+                        </div>
+                        <button type="button" class="read-more-btn" aria-expanded="false" aria-controls="value-case-7">
+                            <span class="read-more-label">Read More</span> <span class="read-more-arrow"
+                                aria-hidden="true"><svg viewBox="0 0 24 24">
+                                    <path d="M9 6l6 6-6 6" />
+                                </svg></span>
+                        </button>
+                    </div>
+
+                    <div class="value-case-details" id="value-case-7">
+                        <div class="value-case-details-inner">
+                            <p>A national Window Covering and Blinds online retailer, was implementing and
+                                migrating from
+                                BigCommerce to Magento 2, (Adobe Commerce). Operations, and IT were concerned about
+                                disrupting a known platform and security risks.</p>
+
+                            <p>I shifted the conversation from a risky migration to a low-code/no-code approach, using
+                                prebuilt payment flows, the Checkout.js solution, and our configurable
+                                Software-Development-Kit (SDK). We worked closely with IT and the business to minimize
+                                custom development while giving them flexibility to scale.</p>
+
+                            <p>The approach accelerated the migration, reduced integration complexity, and reduced
+                                friction
+                                in the payment experience that helped drive approximately 45% more sales through their
+                                website, while giving the teams confidence that they could evolve the integration
+                                without
+                                another major rebuild.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 7 -->
+                <article class="value-cases-card">
+                    <h3>Elavon | Shopping App Integrates Embedded Payments API & Omnichannel Integration</h3>
+                    <div class="value-case-solutions">
+                        <span class="solutions-label">Solutions:</span>
+                        <span class="tag">eCommerce</span>
+                        <span class="tag">SDK</span>
+                        <span class="tag">REST API</span>
+                    </div>
+
+                    <div class="value-case-panel">
+                        <div class="value-case-logo value-case-logo--elavon">
+                            <img src="images/elavon-logo.png" alt="Elavon logo" loading="lazy">
+                        </div>
+                        <button type="button" class="read-more-btn" aria-expanded="false" aria-controls="value-case-8">
+                            <span class="read-more-label">Read More</span> <span class="read-more-arrow"
+                                aria-hidden="true"><svg viewBox="0 0 24 24">
+                                    <path d="M9 6l6 6-6 6" />
+                                </svg></span>
+                        </button>
+                    </div>
+
+                    <div class="value-case-details" id="value-case-8">
+                        <div class="value-case-details-inner">
+                            <p>A grocery shopping application was launching both a mobile and web-based
+                                shopping experience. They needed native payment gateway integration, Apple Pay and
+                                Google
+                                Pay
+                                acceptance, and a consistent checkout experience across channels. Their biggest concerns
+                                were PCI-DSS
+                                compliance, secure tokenization, and avoiding exposure of sensitive cardholder data.</p>
+
+                            <p>I designed an API-first payment approach using Elavon's gateway, payment rails, and
+                                embedded
+                                payments APIs. For the browser experience, we explored Lightbox.js for secure checkout
+                                and
+                                integrated the third-party CoreCommerce shopping cart. For mobile, we addressed native
+                                payment SDK connectivity and digital wallets, using tokenization to minimize PCI scope
+                                and
+                                protect cardholder data</p>
+
+                            <p>The solution delighted their c-suite and developers. It provided a consistent omnichannel
+                                payment
+                                experience, reduced exposure to
+                                sensitive payment data, and established a scalable architecture for future payment
+                                methods
+                                and integrations. It demonstrated how API-driven payments could connect the shopping
+                                cart,
+                                gateway, and mobile applications without relying on a traditional Content Management
+                                System.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+            <div class="gallery-status" aria-hidden="true">
+                <span class="gallery-count">// 01 / 08</span>
+                <span class="gallery-progress"><span class="gallery-progress-bar"></span></span>
+            </div>
         </div>
     </section>
 
